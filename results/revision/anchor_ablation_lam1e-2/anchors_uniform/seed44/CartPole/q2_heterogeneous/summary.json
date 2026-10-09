@@ -1,0 +1,20 @@
+{
+  "configuration": {
+    "episodes": 600,
+    "num_agents": 5,
+    "qhd_agg_interval": 50,
+    "dqn_agg_interval": 25,
+    "qhd_lr": 0.5,
+    "dqn_lr": 0.001,
+    "hyperdimension": 10000,
+    "environment": "CartPole"
+  },
+  "methods": {
+    "FedQHD (Heterogeneous)": {
+      "final_avg_reward": 499.03,
+      "final_avg_success": 0.998,
+      "training_time": 808.41734623909,
+      "convergence_episode": null
+    }
+  }
+}

@@ -1,0 +1,11 @@
+20 pending jobs in suite "budget"
+[1/20] OK  N1/CartPole/fedqhd_hetero/seed43  (2.2 min)
+[2/20] OK  N1/CartPole/fedqhd_hetero/seed42  (2.7 min)
+[3/20] OK  N1/CartPole/fedqhd_hetero/seed46  (2.8 min)
+[4/20] OK  N1/CartPole/fedqhd_hetero/seed44  (3.1 min)
+[5/20] OK  N1/CartPole/fedqhd_hetero/seed45  (3.1 min)
+[6/20] OK  N2/CartPole/fedqhd_hetero/seed42  (3.5 min)
+[7/20] OK  N2/CartPole/fedqhd_hetero/seed45  (3.5 min)
+[8/20] OK  N2/CartPole/fedqhd_hetero/seed43  (3.6 min)
+[9/20] OK  N2/CartPole/fedqhd_hetero/seed44  (3.6 min)
+[10/20] OK  N2/CartPole/fedqhd_hetero/seed46  (3.6 min)

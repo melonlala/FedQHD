@@ -1,0 +1,20 @@
+{
+  "configuration": {
+    "episodes": 600,
+    "num_agents": 5,
+    "qhd_agg_interval": 50,
+    "dqn_agg_interval": 25,
+    "qhd_lr": 0.5,
+    "dqn_lr": 0.001,
+    "hyperdimension": 10000,
+    "environment": "CartPole"
+  },
+  "methods": {
+    "Oracle QHD (Heterogeneous)": {
+      "final_avg_reward": 321.39,
+      "final_avg_success": 0.35200000000000004,
+      "training_time": 415.36620569229126,
+      "convergence_episode": null
+    }
+  }
+}

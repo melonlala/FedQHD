@@ -1,0 +1,20 @@
+{
+  "configuration": {
+    "episodes": 1500,
+    "num_agents": 5,
+    "qhd_agg_interval": 50,
+    "dqn_agg_interval": 25,
+    "qhd_lr": 0.5,
+    "dqn_lr": 0.001,
+    "hyperdimension": 10000,
+    "environment": "LunarLander"
+  },
+  "methods": {
+    "FedQHD (Heterogeneous)": {
+      "final_avg_reward": 222.55960024624247,
+      "final_avg_success": 0.8199999999999998,
+      "training_time": 928.5933322906494,
+      "convergence_episode": null
+    }
+  }
+}

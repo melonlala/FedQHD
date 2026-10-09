@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering
+\caption{Wall-clock training time (minutes per run). Mean $\pm$ std over 5 seeds; \textbf{bold}: best non-reference method; $^\dagger$: pooled-data reference; --: not applicable.}
+\label{tab:computation_cost}
+\setlength{\tabcolsep}{3pt}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l rr rr rr rr}
+\toprule
+ & \multicolumn{2}{c}{CartPole} & \multicolumn{2}{c}{Acrobot} & \multicolumn{2}{c}{LunarLander} & \multicolumn{2}{c}{MountainCar} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & Homo & Hetero & Homo & Hetero & Homo & Hetero & Homo & Hetero \\
+\midrule
+Indep. QHD & $13.8{\scriptstyle\pm1.5}$ & $3.0{\scriptstyle\pm0.1}$ & $38.9{\scriptstyle\pm2.7}$ & $14.3{\scriptstyle\pm1.2}$ & $115.1{\scriptstyle\pm10.3}$ & $32.2{\scriptstyle\pm6.0}$ & $7.5{\scriptstyle\pm1.8}$ & $\mathbf{1.9{\scriptstyle\pm0.4}}$ \\
+Trunc. FedAvg-QHD & {--} & $\mathbf{1.5{\scriptstyle\pm0.1}}$ & {--} & $\mathbf{14.1{\scriptstyle\pm4.8}}$ & {--} & $48.3{\scriptstyle\pm8.2}$ & {--} & $\mathbf{1.9{\scriptstyle\pm0.5}}$ \\
+FedAvg-DQN & $8.4{\scriptstyle\pm12.5}$ & {--} & $88.4{\scriptstyle\pm5.9}$ & {--} & $246.8{\scriptstyle\pm79.7}$ & {--} & $38.6{\scriptstyle\pm1.4}$ & {--} \\
+FedProx-DQN & $9.2{\scriptstyle\pm2.3}$ & {--} & $120.7{\scriptstyle\pm6.3}$ & {--} & $139.4{\scriptstyle\pm90.9}$ & {--} & $48.7{\scriptstyle\pm1.3}$ & {--} \\
+Distill. FedDQN (KL) & $\mathbf{4.5{\scriptstyle\pm1.0}}$ & $5.4{\scriptstyle\pm1.5}$ & $99.7{\scriptstyle\pm2.4}$ & $109.0{\scriptstyle\pm1.7}$ & $210.0{\scriptstyle\pm145.9}$ & $216.0{\scriptstyle\pm141.0}$ & $40.2{\scriptstyle\pm1.3}$ & $42.8{\scriptstyle\pm0.9}$ \\
+Distill. FedDQN (MSE, matched) & {--} & $5.7{\scriptstyle\pm1.2}$ & {--} & $114.1{\scriptstyle\pm4.2}$ & {--} & $210.1{\scriptstyle\pm145.2}$ & {--} & $46.9{\scriptstyle\pm1.9}$ \\
+FedHPD & $7.3{\scriptstyle\pm0.4}$ & $5.4{\scriptstyle\pm0.4}$ & $\mathbf{5.8{\scriptstyle\pm1.5}}$ & $48.1{\scriptstyle\pm11.6}$ & $\mathbf{17.4{\scriptstyle\pm0.6}}$ & $84.7{\scriptstyle\pm4.4}$ & $7.7{\scriptstyle\pm0.2}$ & $8.3{\scriptstyle\pm1.7}$ \\
+FedHQL (DQN clients) & $16.1{\scriptstyle\pm1.9}$ & $6.2{\scriptstyle\pm0.8}$ & $27.7{\scriptstyle\pm3.8}$ & $110.9{\scriptstyle\pm1.4}$ & $116.1{\scriptstyle\pm19.2}$ & $214.1{\scriptstyle\pm147.5}$ & $11.3{\scriptstyle\pm1.6}$ & $43.2{\scriptstyle\pm1.0}$ \\
+FedHQL (QHD clients) & $22.8{\scriptstyle\pm0.9}$ & $4.0{\scriptstyle\pm0.1}$ & $28.6{\scriptstyle\pm1.3}$ & $37.9{\scriptstyle\pm10.2}$ & $55.7{\scriptstyle\pm1.7}$ & $37.5{\scriptstyle\pm8.5}$ & $20.3{\scriptstyle\pm0.9}$ & $7.3{\scriptstyle\pm1.5}$ \\
+FedQHD & $14.1{\scriptstyle\pm1.6}$ & $7.0{\scriptstyle\pm0.9}$ & $36.1{\scriptstyle\pm1.8}$ & $28.4{\scriptstyle\pm1.0}$ & $109.6{\scriptstyle\pm13.5}$ & $\mathbf{32.0{\scriptstyle\pm3.9}}$ & $\mathbf{7.4{\scriptstyle\pm1.9}}$ & $4.4{\scriptstyle\pm0.7}$ \\
+\midrule
+Pooled QHD$^\dagger$ & $15.2{\scriptstyle\pm1.9}$ & $22.7{\scriptstyle\pm0.9}$ & $42.2{\scriptstyle\pm2.8}$ & $18.3{\scriptstyle\pm0.8}$ & $95.1{\scriptstyle\pm13.9}$ & $122.2{\scriptstyle\pm8.9}$ & $8.3{\scriptstyle\pm1.9}$ & $10.8{\scriptstyle\pm0.6}$ \\
+Pooled DQN$^\dagger$ & $38.3{\scriptstyle\pm10.1}$ & $193.5{\scriptstyle\pm13.3}$ & $73.0{\scriptstyle\pm3.3}$ & $345.2{\scriptstyle\pm2.7}$ & $308.4{\scriptstyle\pm37.7}$ & $289.7{\scriptstyle\pm37.6}$ & $43.7{\scriptstyle\pm3.0}$ & $242.6{\scriptstyle\pm6.6}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

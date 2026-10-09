@@ -1,0 +1,877 @@
+{
+ "Indep. QHD | CartPole/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Indep. QHD | Acrobot/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Indep. QHD | LunarLander/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Indep. QHD | MountainCar/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Indep. QHD | CartPole/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Indep. QHD | Acrobot/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Indep. QHD | LunarLander/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Indep. QHD | MountainCar/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Trunc. FedAvg-QHD | CartPole/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Trunc. FedAvg-QHD | Acrobot/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Trunc. FedAvg-QHD | LunarLander/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Trunc. FedAvg-QHD | MountainCar/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedAvg-DQN | CartPole/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedAvg-DQN | Acrobot/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedAvg-DQN | LunarLander/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedAvg-DQN | MountainCar/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedProx-DQN | CartPole/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedProx-DQN | Acrobot/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedProx-DQN | LunarLander/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedProx-DQN | MountainCar/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Distill. FedDQN (KL) | CartPole/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Distill. FedDQN (KL) | Acrobot/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Distill. FedDQN (KL) | LunarLander/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Distill. FedDQN (KL) | MountainCar/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Distill. FedDQN (KL) | CartPole/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Distill. FedDQN (KL) | Acrobot/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Distill. FedDQN (KL) | LunarLander/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Distill. FedDQN (KL) | MountainCar/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Distill. FedDQN (MSE, matched) | CartPole/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Distill. FedDQN (MSE, matched) | Acrobot/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Distill. FedDQN (MSE, matched) | LunarLander/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Distill. FedDQN (MSE, matched) | MountainCar/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHPD | CartPole/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHPD | Acrobot/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHPD | LunarLander/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHPD | MountainCar/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHPD | CartPole/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHPD | Acrobot/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHPD | LunarLander/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHPD | MountainCar/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHQL (DQN clients) | CartPole/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHQL (DQN clients) | Acrobot/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHQL (DQN clients) | LunarLander/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHQL (DQN clients) | MountainCar/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHQL (DQN clients) | CartPole/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHQL (DQN clients) | Acrobot/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHQL (DQN clients) | LunarLander/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHQL (DQN clients) | MountainCar/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHQL (QHD clients) | CartPole/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHQL (QHD clients) | Acrobot/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHQL (QHD clients) | LunarLander/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHQL (QHD clients) | MountainCar/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHQL (QHD clients) | CartPole/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHQL (QHD clients) | Acrobot/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHQL (QHD clients) | LunarLander/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedHQL (QHD clients) | MountainCar/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedQHD | CartPole/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedQHD | Acrobot/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedQHD | LunarLander/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedQHD | MountainCar/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedQHD | CartPole/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedQHD | Acrobot/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedQHD | LunarLander/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedQHD | MountainCar/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Pooled QHD$^\\dagger$ | CartPole/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Pooled QHD$^\\dagger$ | Acrobot/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Pooled QHD$^\\dagger$ | LunarLander/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Pooled QHD$^\\dagger$ | MountainCar/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Pooled QHD$^\\dagger$ | CartPole/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Pooled QHD$^\\dagger$ | Acrobot/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Pooled QHD$^\\dagger$ | LunarLander/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Pooled QHD$^\\dagger$ | MountainCar/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Pooled DQN$^\\dagger$ | CartPole/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Pooled DQN$^\\dagger$ | Acrobot/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Pooled DQN$^\\dagger$ | LunarLander/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Pooled DQN$^\\dagger$ | MountainCar/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Pooled DQN$^\\dagger$ | CartPole/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Pooled DQN$^\\dagger$ | Acrobot/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "Pooled DQN$^\\dagger$ | LunarLander/q2": {
+  "have": [],
+  "missing": [],
+  "legacy_override": true
+ },
+ "Pooled DQN$^\\dagger$ | MountainCar/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedQHD ($K{=}1$) | CartPole/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedQHD ($K{=}1$) | Acrobot/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedQHD ($K{=}1$) | LunarLander/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedQHD ($K{=}1$) | MountainCar/q1": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedQHD-GD | CartPole/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedQHD-GD | Acrobot/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedQHD-GD | LunarLander/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ },
+ "FedQHD-GD | MountainCar/q2": {
+  "have": [
+   42,
+   43,
+   44,
+   45,
+   46
+  ],
+  "missing": []
+ }
+}

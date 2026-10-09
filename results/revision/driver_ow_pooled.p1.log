@@ -1,0 +1,12 @@
+10 pending jobs in suite "main"
+[1/10] OK  default/CartPole/oracle_qhd_hetero/seed43  (10.0 min)
+[2/10] OK  default/CartPole/oracle_qhd_hetero/seed42  (10.2 min)
+[3/10] OK  default/CartPole/oracle_qhd_hetero/seed44  (10.4 min)
+[4/10] OK  default/CartPole/oracle_qhd_hetero/seed46  (10.4 min)
+[5/10] OK  default/CartPole/oracle_qhd_hetero/seed45  (10.6 min)
+[6/10] OK  default/LunarLander/oracle_qhd_hetero/seed44  (34.3 min)
+[7/10] OK  default/LunarLander/oracle_qhd_hetero/seed43  (37.8 min)
+[8/10] OK  default/LunarLander/oracle_qhd_hetero/seed42  (39.3 min)
+[9/10] OK  default/LunarLander/oracle_qhd_hetero/seed46  (40.3 min)
+[10/10] OK  default/LunarLander/oracle_qhd_hetero/seed45  (40.6 min)
+done, 0 failed

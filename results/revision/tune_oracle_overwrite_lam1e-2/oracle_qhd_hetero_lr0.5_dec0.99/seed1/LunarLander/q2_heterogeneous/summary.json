@@ -1,0 +1,20 @@
+{
+  "configuration": {
+    "episodes": 600,
+    "num_agents": 5,
+    "qhd_agg_interval": 50,
+    "dqn_agg_interval": 25,
+    "qhd_lr": 0.5,
+    "dqn_lr": 0.001,
+    "hyperdimension": 10000,
+    "environment": "LunarLander"
+  },
+  "methods": {
+    "Oracle QHD (Heterogeneous)": {
+      "final_avg_reward": 135.43684760011934,
+      "final_avg_success": 0.43400000000000005,
+      "training_time": 997.8734893798828,
+      "convergence_episode": null
+    }
+  }
+}

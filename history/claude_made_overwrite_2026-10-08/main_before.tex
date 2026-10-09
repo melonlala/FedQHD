@@ -1,0 +1,1337 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% LaTeX Template for AAMAS-2027 (based on sigconf.tex)
+%%% Prepared by the AAMAS-2027 Publication Chairs based on the version from AAMAS-2026.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% Start your document with the \documentclass command.
+
+
+%%% == IMPORTANT ==
+%%% Use the first variant below to anonymize your submission (no author information shown).
+%%% Use the second variant below for the final paper (including author information).
+%%% For further information on anonymity and double-blind reviewing,
+%%% please consult the call for paper information
+%%% https://warwick.ac.uk/fac/sci/dcs/aamas2027/calls/
+
+%%%% For anonymized submission, use this
+\documentclass[sigconf,anonymous]{aamas}
+
+%%%% For camera-ready, use this
+%\documentclass[sigconf]{aamas}
+
+
+%%% Load required packages here (note that many are included already).
+
+\usepackage{balance} % for balancing columns on the final page
+\usepackage{mathtools} % \coloneqq, multlined
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{property}{Property}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\defeq}{\coloneqq}
+% where the appendices live: "the appendix" here; scripts/split_supplement.py switches these to the supplementary material
+\newcommand{\supp}{the appendix}
+\newcommand{\suppadj}{}
+% placeholder for numbers that still have to come from experiments (remove before submission)
+\newcommand{\tbd}[1]{\textbf{[TBD: #1]}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% AAMAS-2027 copyright block (do not change!)
+
+\makeatletter
+\gdef\@copyrightpermission{
+  \begin{minipage}{0.2\columnwidth}
+   \href{https://creativecommons.org/licenses/by/4.0/}{\includegraphics[width=0.90\textwidth]{by}}
+  \end{minipage}\hfill
+  \begin{minipage}{0.8\columnwidth}
+   \href{https://creativecommons.org/licenses/by/4.0/}{This work is licensed under a Creative Commons Attribution International 4.0 License.}
+  \end{minipage}
+  \vspace{5pt}
+}
+\makeatother
+
+\setcopyright{ifaamas}
+\acmConference[AAMAS 2027]{Proc.\@ of the 26th International Conference
+on Autonomous Agents and Multiagent Systems (AAMAS 2027)}{3--7 May 2027}{Hanoi, Vietnam}{M.~Baldoni, F.~Fang, W.~Yeoh, N.~Yorke-Smith (eds.)}
+\copyrightyear{2027}
+\acmYear{2027}
+\acmDOI{}
+%\acmPrice{}
+\acmISBN{}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% == IMPORTANT ==
+%%% Use this command to specify your OpenReview submission number.
+%%% In anonymous mode, it will be printed on the first page.
+
+\acmSubmissionID{2536}
+
+%%% Use this command to specify the track you want to submit your paper to.
+
+\submissionType{Research Paper Track}
+%\submissionType{AAAI Track}
+%\submissionType{Demonstration Track}
+%\submissionType{Blue Sky Ideas Track}
+%\submissionType{JAAMAS Track}
+%\submissionType{Doctoral Consortium}
+
+%%% Use this command to specify the title of your paper.
+
+\title{FedQHD: Closed-Form Function-Space Federated Reinforcement Learning}
+
+%%% Provide names, affiliations, and email addresses for all authors.
+
+\author{Arthur Pendragon}
+\affiliation{
+  \institution{Camelot Castle}
+  \city{Camelot}
+  \country{United Kingdom}}
+\email{king.arthur@camelot.uk}
+
+\author{Nimue}
+\affiliation{
+  \institution{The Lady's Lake}
+  \city{Avalon}
+  \country{United Kingdom}}
+\email{lady.of.the.lake@avalon.uk}
+
+%%% Use this environment to specify a short abstract for your paper.
+
+\begin{abstract}
+Federated reinforcement learning enables decentralized agents to collaboratively improve policies or value estimates without exchanging raw trajectories. However, FedAvg-style parameter averaging is not function-space consistent: when clients use heterogeneous encoders or even identical nonlinear networks, averaged parameters need not correspond to the weighted average of client value functions in any common function space.
+We propose \emph{FedQHD}, a federated Q-learning method using hyperdimensional (random-feature) state encoders with a linear readout, so that Q-functions are nonlinear in state yet linear in trainable parameters. This linear structure enables closed-form aggregation. With a shared encoder, the function-space consensus update coincides exactly with weighted averaging of local readout matrices. With heterogeneous encoders, the server constructs a global teacher by averaging client Q-values on a shared anchor-state set, and each client compiles this teacher into its local representation via a single ridge projection. We formalize the \emph{federation gap}---the error incurred when compiling a federated teacher into a heterogeneous client representation---relative to a client-specific oracle projection. We show that this gap is controlled by encoder heterogeneity, anchor-set conditioning and coverage, ridge shrinkage, and the estimation error of the learned client predictors that form the teacher. We further identify $m \geq D_i$ as a sufficient regime in which the coverage term vanishes. On four continuous-state, discrete-action control benchmarks, FedQHD learns fastest among the federated methods in most settings and attains the best final greedy return in half of them, most clearly with heterogeneous encoders, while DQN-based methods remain better on Acrobot and on two of the shared-encoder tasks; it also needs less computation than the DQN-based federated baselines on three of the four tasks. The empirical dependence of the compilation error on encoder dimension matches the random-feature rate used in our analysis.
+\end{abstract}
+
+%%% Use this command to specify a few keywords describing your work.
+%%% Keywords should be separated by commas.
+
+\keywords{Federated reinforcement learning, Hyperdimensional computing}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% Include any author-defined commands here.
+
+\newcommand{\BibTeX}{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em\TeX}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%%% The following commands remove the headers in your paper. For final
+%%% papers, these will be inserted during the pagination process.
+
+%\pagestyle{fancy}
+%\fancyhead{}
+
+%%% The next command prints the information defined in the preamble.
+
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Introduction}
+\label{sec:intro}
+Reinforcement learning (RL) systems in autonomous vehicles~\citep{liang2022federated, chellapandi2023federated}, industrial robots~\citep{liu2019lifelong}, and resource-constrained edge devices~\citep{yu2020deep} often learn from on-device interaction data that cannot be centralized due to communication costs, privacy requirements, and the volume of on-device experience. Federated reinforcement learning (FedRL) targets this setting by allowing agents to improve jointly without sharing raw trajectories~\citep{zhuo2020federated, qi2021federated}.
+
+
+Most FedRL pipelines inherit parameter averaging (FedAvg) from supervised federated learning~\citep{mcmahan2017communication}: clients train locally, the server averages parameters, and the averaged model is broadcast back. However, federated \emph{Q}-learning exposes two structural obstacles. First, weight averaging of nonlinear value networks is not value-function averaging; achieving function-space agreement typically requires additional optimization. Second, practical deployments are structurally heterogeneous: clients may use different encoders, feature dimensions, or architectures, making parameter averaging algebraically undefined~\citep{fan2023fedhql, jiang2025fedhpd}.
+
+
+The dominant approach to heterogeneous federation is knowledge distillation~\citep{li2019fedmd, lin2021ensembledistillation, jiang2025fedhpd}, which exchanges predictions on shared query states and iteratively trains local students toward an ensembled teacher. Distillation introduces per-round iterative optimization, hyperparameter sensitivity, and instability under the nonstationary Bellman targets of online RL~\citep{czarnecki2019distilling}. We pursue an alternative that remains well-defined under heterogeneous representations without iterative teacher--student training.
+
+Hyperdimensional computing (HDC), and more broadly fixed random-feature value approximation, offers an alternative value representation: states are mapped through a fixed high-\hspace{0pt}dimensional feature map and action values are produced by a linear readout~\citep{kanerva2009hyperdimensional}. This linear readout enables closed-form least-\hspace{0pt}squares-\hspace{0pt}style updates and avoids backpropagation in hyperdimensional Q-learning (QHD) \citep{ni2022qhd}. The linearity in the trainable parameters also simplifies federation: for linear-\hspace{0pt}in-\hspace{0pt}parameters value functions, averaging in value function space coincides exactly with averaging parameters~\citep{lagoudakis2003least, bhandari2018finite}, and heterogeneous aggregation reduces to a projection step rather than iterative distillation.
+
+
+We propose \emph{FedQHD}, a federated $Q$-learning framework that aggregates clients through their $Q$-values and remains well-defined under encoder heterogeneity. With a shared encoder, the federated update reduces exactly to weighted averaging of readout matrices, recovering FedAvg in closed form. With heterogeneous encoders, the server forms a teacher by averaging client $Q$-values on a shared \emph{anchor} set, and each client compiles this teacher into its own representation via a single ridge-regression solve per round---without exchanging trajectories and without iterative optimization.
+
+Our contributions are:
+\begin{itemize}
+    \item \textbf{Closed-form federation under heterogeneous encoders.} We propose a closed-form federated $Q$-learning algorithm that handles heterogeneous encoders in a single step, compiling a function-space teacher into each client's local representation via anchor-based ridge regression and recovering FedAvg exactly when encoders are shared.
+    \item \textbf{Pointwise bound on the federation gap.} We derive a pointwise bound controlled by encoder heterogeneity, anchor conditioning and coverage, ridge shrinkage, and client estimation error, and identify $m \geq D_i$ as a sufficient condition for eliminating the coverage term.
+    \item \textbf{Empirical validation on four continuous-control benchmarks.} We conduct experiments on four continuous-control tasks under both homogeneous and heterogeneous encoders, showing that FedQHD learns fastest among the federated methods in most settings, attains the best final greedy return in half of them, and is outperformed by DQN-based methods on Acrobot and on two shared-encoder tasks. It requires less computation than the DQN-based federated baselines on three of the four tasks, and ablations are consistent with the predicted dependence on encoder dimension and anchor-set size.
+\end{itemize}
+
+%% Related Work
+\section{Related Work}
+\label{sec:related_work}
+
+\paragraph{Federated RL with shared parameterizations.}
+Federated learning was popularized by FedAvg, which aggregates client models through iterative parameter averaging~\citep{mcmahan2017communication}. Early federated RL systems applied this paradigm by sharing neural value or policy network parameters across agents~\citep{zhuo2020federated,nadiger2019federated}, including applications such as autonomous driving under distribution shift~\citep{liang2022federated} and Byzantine-robust policy gradients~\citep{fan2021fault}. More recent work established finite-time guarantees for federated TD and Q-learning under Markovian sampling~\citep{khodadadian2022federated} and analyzed performance degradation under environment heterogeneity~\citep{jin2022federated}. However, these approaches assume a \emph{shared parameterization} across clients: FedAvg-style aggregation requires identical parameter shapes and is undefined when clients use different encoders or feature dimensions.
+
+
+
+\paragraph{Variance reduction and personalization.}
+Several works address optimization drift in FedAvg. FedProx~\citep{li2020federated} introduces proximal regularization, while SCAFFOLD~\citep{karimireddy2020scaffold} uses control variates to reduce client variance. Personalized federated learning methods further allow each client to maintain a locally adapted model~\citep{fallah2020personalized}. In contrast, FedQHD eliminates client drift entirely in the homogeneous case (exact aggregation) and handles heterogeneous encoders through a closed-form ridge projection rather than iterative optimization.
+
+
+\paragraph{Distillation-based federation under heterogeneity.}
+Knowledge distillation aggregates models in output space rather than parameter space~\citep{hinton2015distilling}, enabling federation across heterogeneous architectures. In supervised federated learning~\citep{li2019fedmd,lin2021ensembledistillation,zhu2021data,chen2020fedbe}, methods differ in proxy-data assumptions but all rely on iterative gradient-based fitting. In RL, policy distillation~\citep{rusu2016policydistillation} and Distral~\citep{teh2017distral} introduced function-space transfer mechanisms. Recent heterogeneous FedRL approaches adopt similar principles: FedHQL aggregates models through server-side queries~\citep{fan2023fedhql}, SCCD distills ensembles using pseudo-data~\citep{mai2023server}, and FedHPD matches action distributions on shared anchor states~\citep{jiang2025fedhpd}. These approaches require iterative teacher--student optimization and can be sensitive to design and hyperparameter choices, particularly under nonstationary Bellman targets~\citep{czarnecki2019distilling}.
+
+
+
+\paragraph{Linear function approximation, kernels, and random features in RL.}
+Linear value-function approximation has long provided stable and analyzable RL algorithms. Least-squares approaches such as LSPI and fitted Q-iteration formulate Bellman updates as regression problems with closed-form solutions~\citep{lagoudakis2003least,ernst2005tree}, while finite-time guarantees for linear TD have been established under both i.i.d.\ and Markovian sampling~\citep{bhandari2018finite}. Kernel and basis-function methods extend this framework to nonlinear state representations while retaining linear parameter structure~\citep{ormoneit2002kernel,konidaris2011value}. Random Fourier features provide scalable kernel approximations~\citep{rahimi2007random}, and regret analyses connect reproducing kernel Hilbert space (RKHS) geometry to RL sample complexity~\citep{jin2020provably}. HDC~\citep{kanerva2009hyperdimensional} can be viewed as a high-dimensional random-feature instantiation; QHD and HDPG demonstrate that HDC encoders enable efficient RL with linear readouts and least-squares-style updates~\citep{ni2022qhd,ni2022hdpg}.
+
+
+\paragraph{Positioning of FedQHD.}
+FedQHD addresses \emph{structural heterogeneity} in federated Q-learning, where clients may use different encoders and parameter dimensions and parameter averaging becomes ill-defined~\citep{fan2023fedhql,jiang2025fedhpd}. Instead of iterative distillation, FedQHD aggregates Q-values on a shared anchor-state interface and compiles the resulting consensus into each client representation via a one-shot ridge projection. In the homogeneous limit (shared encoder), this procedure reduces exactly to parameter averaging, connecting classical federated learning with heterogeneous value-function aggregation.
+
+%% Preliminaries / Background
+\section{Preliminaries}
+\label{sec:preliminaries}
+
+\subsection{Markov decision processes and off-policy value learning}
+We consider a Markov decision process $\mathcal{M} = (\mathcal{S}, \mathcal{A}, P, r, \gamma)$, where $\mathcal{S}$ is a continuous state space, $\mathcal{A}$ is a finite action set, $P:\mathcal{S}\times\mathcal{A}\!\to\!\Delta(\mathcal{S})$ is the transition kernel, $r:\mathcal{S}\times\mathcal{A}\!\to\!\mathbb{R}$ is the reward function, and $\gamma\in(0,1)$ is the discount factor. The optimal action-value function $Q^\star$ is the unique fixed point of the Bellman optimality operator
+\[
+Q^\star(s,a)= r(s,a) + \gamma\,\mathbb{E}_{s'\sim P(\cdot|s,a)}
+\Bigl[\max_{a'\in\mathcal{A}} Q^\star(s',a')\Bigr],
+\]
+with optimal policy $\pi^\star(s)=\arg\max_a Q^\star(s,a)$. Since $\mathcal{S}$ is continuous, $Q^\star$ is approximated using standard off-policy temporal-difference framework: transitions $(s,a,r,s')$ are stored in a replay buffer and $Q^\star$ is estimated by semi-gradient updates against a periodically frozen target network~\citep{ni2022qhd}.
+
+
+\subsection{Hyperdimensional computing (HDC)}
+
+\label{subsec:hdc_background}
+
+HDC is a brain-inspired computational paradigm in which symbols and structured entities are represented as high-dimensional vectors---called \emph{hypervectors}---with components drawn independently from simple distributions~\citep{kanerva2009hyperdimensional}. In such spaces, independently sampled hypervectors are nearly orthogonal with high probability, a geometric property that underlies classical HDC operations such as \emph{bundling} (superposition via addition), \emph{binding} (association via elementwise multiplication or permutation), and \emph{permutation} (role shifting). Because information is distributed holographically across all dimensions, HDC representations exhibit strong robustness to noise, quantization, and partial corruption.
+
+Given an input $x$, an HDC encoder produces a bounded hypervector $\phi(x)\in\mathbb{K}^D$ using random projections or compositional schemes built from a small set of base hypervectors. These encoders admit a precise random-feature interpretation: the empirical kernel $k_D(x,x')=\langle \phi(x),\phi(x')\rangle$
+converges to a smooth limiting kernel $k_\ast(x,x')$ as $D\to\infty$, with uniform concentration at rate $O(D^{-1/2})$ \citep{rahimi2007random,bach2015equivalence,rudi2017generalization}. As a consequence, linear prediction in the hypervector domain serves as a computationally efficient, finite-dimensional approximation to kernel methods in the RKHS associated with $k_\ast$.
+
+
+
+%% Methodology (Proposed Approach)
+\section{Problem Formulation}
+\label{sec:problem}
+
+
+\paragraph{QHD: hyperdimensional Q-learning for continuous-state control.}
+We consider an MDP for each agent $i$ with continuous states $s\in\mathcal{S}$ and discrete actions $a\in\mathcal{A}$.  Agent $i$ selects a hyperdimensional encoder
+$\Phi_i:\mathcal{S}\to\mathbb{K}^{D_i}$, $\mathbb{K}\in\{\mathbb{R},\mathbb{C}\}$,
+mapping states to $D_i$-dimensional hypervectors.  For each action $a$, it maintains a parameter hypervector $\mathbf w_{i,a}\in\mathbb{K}^{D_i}$. We use $\langle \cdot, \cdot \rangle$
+to denote the standard Hermitian inner product on $\mathbb{K}^{D_i}$,
+$\langle u, v \rangle = u^{\mathrm{H}} v = \sum_{k=1}^{D_i} \overline{u_k}\,v_k$,
+and we write $\Re(z)$ for the real part of $z \in \mathbb{C}$, with the
+convention $\Re(z) = z$ when $z \in \mathbb{R}$. The approximated action-value is
+\begin{equation}
+Q_i(s,a)\;=\;\Re\!\bigl(\langle \Phi_i(s), \mathbf w_{i,a}\rangle\bigr)\,,
+\label{eq:qhd_q}
+\end{equation}
+so that stacking $W_i=[\mathbf w_{i,a}]_{a\in\mathcal{A}}\in\mathbb{K}^{D_i\times|\mathcal{A}|}$ yields
+$Q_i(s,\cdot)=\Re(\Phi_i(s)^{\mathrm H}W_i)$.  Although $\Phi_i$ may be nonlinear in $s$, the model \eqref{eq:qhd_q} is linear in parameters. QHD updates $W_i$ via standard off-policy TD with a delayed target network~\citep{ni2022qhd}; the explicit semi-gradient update rule is given in Appendix~\ref{app:qhd_update}.
+
+
+\paragraph{Federated value learning objective.}  We consider $N$ agents (clients) learning in parallel from private data. They do not share raw data; instead, after local training, each client $i$ has learned a Q-function $Q_i(s,a)=\Re(\Phi_i(s)^{\mathrm H}W_i)$.  The server defines a global \emph{function-space} objective by aggregating these models under an agreement distribution $\mu$ (implemented via a shared anchor set; see below).
+
+Concretely, given weights $\{\pi_i\}$ with $\sum_i\pi_i=1$, the server seeks the global value function $Q^{\mathrm{glob}}$ that minimizes
+\begin{equation}\label{eq:global}
+\sum_{i=1}^N \pi_i\,\mathbb{E}_{(s,a)\sim\mu}\bigl[(Q_i(s,a)-Q(s,a))^2\bigr].
+\end{equation}
+By standard projection arguments, the minimizer is the weighted average in function space:
+\begin{equation}
+Q^{\text{glob}}(s,a)=\sum_i \pi_i Q_i(s,a), \quad (\mu\text{-a.e.}).
+\label{eq:qglob_avg}
+\end{equation}
+Here $\mu$ denotes the agreement distribution over state-action pairs; in practice, we implement $\mu$ via a discrete anchor set.
+The server thus obtains a global action-value model in closed form without accessing client trajectories.
+%The server thus obtains a global action-value model in closed form without accessing client data.
+The problem is to compile this function-space teacher into a parameter vector for each client’s representation.
+
+
+Although Eq.~\eqref{eq:global} is defined in function space, FedAvg-style aggregation either requires iterative optimization (for nonlinear approximators) or becomes algebraically undefined (under heterogeneous encoders). FedQHD resolves both by exploiting the linearity in parameters of \eqref{eq:qhd_q}.
+
+
+\section{FedQHD: Function-Space Federation with Closed-Form Compilation}
+\label{sec:method}
+We present FedQHD in two regimes. When clients share an encoder, the federation step is exact in closed form. When clients use heterogeneous encoders, the server aggregates client predictions on a shared anchor-state set, and each client compiles the resulting teacher into its local feature space via a closed-form ridge solve.
+
+\begin{algorithm}[t]
+\caption{FedQHD: Homogeneous Protocol}
+\label{alg:fedqhd_shared}
+\begin{algorithmic}[1]
+\STATE \textbf{Init:} shared encoder
+       $\Phi:\mathcal{S}\to\mathbb{K}^D$;\;
+       $W^{\mathrm{glob}}_0 = \mathbf{0}$
+\FOR{round $k = 0, \ldots, T\!-\!1$}
+    \STATE Broadcast $W^{\mathrm{glob}}_k$ to all clients
+    \FOR{client $i = 1,\ldots,N$ \textbf{in parallel}}
+        \STATE $W_i, W_i^- \leftarrow W^{\mathrm{glob}}_k$
+        \FOR{$e = 1,\ldots,K$}
+            \STATE $\delta \leftarrow \text{TD}(s,a,r,s'; W_i, W_i^-)$
+            \STATE $W_i[:,a] \leftarrow
+           W_i[:,a] + \eta\, \delta\, \Phi(s)$
+            \STATE Sync $W_i^-$ every $\tau$ eps; decay $\epsilon$
+        \ENDFOR
+        \STATE Upload $W_i$ to server
+    \ENDFOR
+    \STATE $W^{\mathrm{glob}}_{k+1} \leftarrow
+           \sum_{i} \pi_i W_i$
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+
+\subsection{Homogeneous encoders}
+\label{sec:homo_fedqhd}
+If all clients share an encoder $\Phi$, substituting into \eqref{eq:qglob_avg} gives the global model $Q^{\mathrm{glob}}(s,a)=\Re\bigl(\Phi(s)^\mathrm{H}W^{\mathrm{glob}}\bigr)$, where $W^{\mathrm{glob}}\in\mathbb{K}^{D\times|\mathcal{A}|}$ is a minimizer of the corresponding quadratic agreement objective (and is unique when $\mathbb{E}_{\mu}[\Phi\Phi^{\mathrm H}]\succ0$). A closed-form minimizer is:
+%One obtains in closed form solution:
+\[
+W^{\mathrm{glob}} \;=\; \sum_{i=1}^N \pi_i W_i.
+\]
+That is, when $\Phi_i=\Phi$, function-space consensus coincides exactly with parameter averaging, which is independent of $\mu$.  The server simply computes the weighted average of the local weight matrices without requiring raw data and sends $W^{\mathrm{glob}}$ back to the clients as their updated parameters. The homogeneous FedQHD procedure is given in Algorithm~\ref{alg:fedqhd_shared}.
+
+
+
+\begin{algorithm}[t]
+\caption{FedQHD: Heterogeneous Protocol}
+\label{alg:fedqhd_heterogeneous}
+\begin{algorithmic}[1]
+\STATE \textbf{Init:} anchors
+       $\mathcal{S}_{\mathrm{ref}}\!=\!\{s_1,\ldots,s_m\}$;
+       each client $i$: encoder $\Phi_i$, $W_i\!=\!\mathbf{0}$
+\FOR{round $k = 0, \ldots, T\!-\!1$}
+    \FOR{client $i = 1,\ldots,N$ \textbf{in parallel}}
+        \STATE $W_i^- \leftarrow W_i$
+        \FOR{$e = 1,\ldots,K$}
+            \STATE $\delta \leftarrow \text{TD}(s,a,r,s'; W_i, W_i^-)$
+            \STATE $W_i[:,a] \leftarrow
+           W_i[:,a] + \eta\, \delta\, \Phi_i(s)$
+            \STATE Sync $W_i^-$ every $\tau$ eps; decay $\epsilon$
+        \ENDFOR
+        \STATE Upload $Q^{\mathrm{ref}}_i\!=\!\Re(X_iW_i)$
+    \ENDFOR
+    \STATE \textbf{Server:}
+           $Q^{\mathrm{glob}}_{\mathrm{ref}} \leftarrow
+           \sum_{i} \pi_i Q^{\mathrm{ref}}_i$;
+    \FOR{client $i$ \textbf{in parallel}}
+        \STATE $W_i^{\mathrm{glob}} \leftarrow X_i^{\mathrm{H}}
+               (G_i\!+\!\lambda I)^{-1}
+               Q^{\mathrm{glob}}_{\mathrm{ref}}$
+    \ENDFOR
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Heterogeneous encoders}
+\label{sec:hetero_fedqhd}
+
+When clients use different encoders $\Phi_i$ with possibly different dimensions $D_i$, direct parameter averaging is not defined. Instead, we align client representations through a \emph{shared anchor set} and the anchor feature matrix $X_i \defeq\Phi_i(s_\ell)^{\mathrm H} \in\mathbb K^{m\times D_i}$. The server samples a set of reference states $\mathcal{S}_{\mathrm{ref}}=\{s_1,\dots,s_m\}$. The anchor set can be obtained from random rollouts, a shared unlabeled dataset, or states encountered during local training; in our experiments we use random rollouts.
+
+Each client $i$ evaluates its Q-function on the anchors,
+$Q^{\mathrm{ref}}_i(s_j,a)=Q_i(s_j,a)$, forming a matrix $Q^{\mathrm{ref}}_i\in\mathbb{R}^{m\times|\mathcal{A}|}$. The server aggregates these predictions to obtain the anchor teacher $Q^{\mathrm{glob}}_{\mathrm{ref}}
+=\sum_{i=1}^N \pi_i Q^{\mathrm{ref}}_i.$ Client $i$ then fits parameters $W_i^{\mathrm{glob}}$ by solving
+\[
+\min_{W\in\mathbb{K}^{D_i\times|\mathcal{A}|}}
+\sum_{j=1}^m\sum_{a\in\mathcal{A}}
+\Bigl(\Re\bigl(\Phi_i(s_j)^{\mathrm H}\mathbf w_a\bigr)
+-Q^{\mathrm{glob}}_{\mathrm{ref}}(s_j,a)\Bigr)^2
++\lambda\|W\|_F^2.
+\]
+Since the model is linear in $W$, the solution has the closed form
+\[
+W^{\mathrm{glob}}_i=
+\left(X_i^{\mathrm H}X_i+\lambda I_{D_i}\right)^{-1}X_i^{\mathrm H}Q^{\mathrm{glob}}_{\mathrm{ref}},
+\]
+when $\lambda>0$ or $X_i^{\mathrm H}X_i$ is full rank.
+This corresponds to ridge regression projecting the global teacher onto client $i$’s feature space. After updating to $W_i^{\mathrm{glob}}$, the client resumes local RL updates until the next federation round. Equivalently, using the Woodbury identity, $W_i^{\mathrm{glob}} = X_i^{\mathrm H}(G_i + \lambda I_m)^{-1} Q_{\mathrm{ref}}^{\mathrm{glob}}$, which requires inverting an $m\times m$ matrix rather than $D_i\times D_i$. The heterogeneous procedure is given in Algorithm~\ref{alg:fedqhd_heterogeneous}.
+
+As analyzed in Sec.~\ref{sec:theory}, the resulting compilation error depends on representation mismatch, anchor conditioning and coverage, regularization, and the estimation error of the uploaded client predictors.
+
+
+\section{Theoretical Analysis}
+\label{sec:theory}
+
+We analyze one heterogeneous federation round conditional on the learned
+predictors $W_1,\ldots,W_N$ uploaded in that round.  The bounds describe
+the compiled predictor's error relative to a client reference. Convergence of the local TD updates requires a separate analysis.
+
+
+\subsection{Federated Representation Mismatch}
+\label{subsec:fed_gap}
+Let $Q^*$ denote the true optimal action-value function and let $\mathcal{F}_i \defeq \{Q_i(s,a)=\Re(\Phi_i(s)^\mathrm{H} W_i) : W_i\in\mathbb{K}^{D_i\times|\mathcal{A}|}\}$ be client $i$'s QHD function class. Under the common-RKHS embedding of Assumption~\ref{assum:common_rkhs} below, let $\Pi_i$ be the $\mathcal H$-orthogonal projector onto $\mathcal F_i$. For each client $i$, define its \emph{oracle projection} by
+\[
+\hat Q_i(\cdot,a) \;\defeq\; \Pi_iQ^*(\cdot,a)
+=\arg\min_{f\in\mathcal F_i}\|f-Q^*(\cdot,a)\|_{\mathcal H},
+\qquad a\in\mathcal A,
+\]
+with minimum-norm oracle parameters $\hat W_i$ realizing $\hat Q_i$. Define the representation error and subspace misalignment by
+\[
+\varepsilon_i^{\mathrm{rep}}\defeq
+\max_{a\in\mathcal A}\|(I-\Pi_i)Q^*(\cdot,a)\|_{\mathcal H},
+\quad
+\sin\theta_{ij}\defeq\|\Pi_i-\Pi_j\|_{\mathcal H\to\mathcal H}.
+\]
+When $\dim\mathcal F_i\ne\dim\mathcal F_j$, this projector distance equals one; Lemma~\ref{lem:term_A} therefore also gives a representation-error route that does not rely on the principal-angle term.
+
+The oracle is a reference point, not the predictor returned by local TD. 
+We then define the federation gap
+\begin{equation}
+\Delta_i(s,a) \;\defeq\; \hat Q_i(s,a) \;-\; Q_i\bigl(s,a;\,W_i^\mathrm{glob}\bigr),
+\label{eq:gap_def}
+\end{equation}
+where $W_i^\mathrm{glob}$ is returned by Algorithm~\ref{alg:fedqhd_heterogeneous} after compiling the teacher $Q^{\mathrm{glob}}_{\mathrm{ref}}=\sum_j\pi_jQ_j^{\mathrm{ref}}$ formed from the learned client predictors. Thus $\Delta_i$ measures the compilation error relative to client $i$'s oracle projection.
+
+For this learned-predictor teacher, define the client discrepancy on the anchors by
+$\varepsilon_j^{\mathrm{est}}\defeq
+\max_{a\in\mathcal A}\frac1{\sqrt m}
+\left\|Q_{j,a}^{\mathrm{ref}}-\hat Q_{j,a}^{\mathrm{ref}}\right\|_2$.
+
+
+\subsection{Projection Residual Invisibility in Function Space}
+
+Even if the global teacher $Q^{\mathrm{glob}}_{\mathrm{ref}}$ aggregates
+knowledge from all clients, only the portion representable within client
+$i$'s function class is absorbed during compilation. Formally, let
+$P_i$ denote the orthogonal projector onto $\mathrm{col}(X_i)$, the subspace of anchor-value vectors realizable by client $i$, and define the \emph{projection
+residual} $R_{i,0} = (I - P_i)Q^{\mathrm{glob}}_{\mathrm{ref}}$ as the
+component of the global teacher that lies outside this subspace.
+The following result shows that the ridge solve automatically discards the unrepresentable portion of the teacher.
+
+\begin{theorem}[Projection residual invisibility]
+\label{thm:invisibility}
+For any $\lambda>0$ (and for $\lambda=0$ with the inverse replaced by $G_i^\dagger$, corresponding to the minimum-norm least-squares fit), the compiled Q-function depends only on the
+in-subspace component of the global teacher: for all $s \in \mathcal{S}$ and $a \in \mathcal{A}$,
+\[
+    Q_i\bigl(s,a;\,W_i^{\mathrm{glob}}(\lambda)\bigr)
+    =
+    \mathbf{k}_i(s)^{\mathrm H}
+    (G_i + \lambda I)^{-1}
+    P_i\,Q^{\mathrm{glob}}_{\mathrm{ref},a},
+\]
+where $\mathbf{k}_i(s)=X_i\Phi_i(s)$, so $[\mathbf{k}_i(s)]_\ell = \langle \Phi_i(s_\ell), \Phi_i(s) \rangle$
+for $\ell = 1, \ldots, m$, and $G_i \in \mathbb{K}^{m
+\times m}$ is the anchor Gram matrix with $[G_i]_{\ell j} = \langle
+\Phi_i(s_\ell), \Phi_i(s_j) \rangle$.
+Hence the projection residual is invisible: $\mathbf{k}_i(s)^{\mathrm H}(G_i + \lambda I)^{-1} R_{i,0,a} = 0$.
+
+\end{theorem}
+
+\begin{proof}
+See Appendix~\ref{app:proof_invisibility}.
+\end{proof}
+
+This theorem shows that the compiled predictor depends only on the component of the teacher that lies in client $i$'s anchor-feature subspace. The residual is nontrivial only when $\mathrm{rank}(X_i)<m$; when $m\le D_i$ and the anchor rows are linearly independent, $P_i=I$. The resulting loss is quantified in Theorem~\ref{thm:fed_gap_main}.
+
+
+\subsection{Non-Asymptotic Geometric Decomposition of the Federation Gap}
+\label{subsec:main_theorem}
+
+We give a non-asymptotic, pointwise bound on the federation gap defined in Sec.~\ref{subsec:fed_gap} under encoder heterogeneity. Here we introduce standard regularity assumptions ensuring that
+(i) all predictors lie in a common function space, (ii) client features are non-degenerate,
+and (iii) the anchor-based ridge regression is well posed.
+
+
+
+
+\begin{assumption}[Common RKHS]
+\label{assum:common_rkhs}
+There exists a continuous, symmetric, positive-definite kernel
+$\kappa:\mathcal{S}\times\mathcal{S}\to\mathbb{R}$ with
+$\kappa(s,s)\leq 1$ for all $s\in\mathcal{S}$, inducing a separable
+RKHS $\mathcal{H}$ such that:
+\begin{enumerate}
+    \item \textup{(RKHS norm bound)} $\|Q^*(\cdot,a)\|_{\mathcal{H}}
+    \leq B < \infty$ for all $a\in\mathcal{A}$.
+    This is a standard regularity condition in kernel-based RL~\citep{jin2020provably}; it is implied when $Q^\star$ lies in the RKHS of $\kappa$, which holds under standard smoothness conditions on the MDP dynamics and reward;
+%    This holds whenever
+%    rewards are bounded and $\gamma\in(0,1)$, since
+%    $\|Q^*\|_\infty \leq r_{\max}/(1-\gamma) < \infty$;
+    \item \textup{(Common embedding)} all client function classes embed
+    as $\mathcal{F}_i \hookrightarrow \mathcal{H}$, with the reproducing
+    property $f(s) = \langle f, \kappa(\cdot,s)\rangle_{\mathcal{H}}$
+    holding for all $f\in\mathcal{H}$, $s\in\mathcal{S}$;
+    \item \textup{(Feature boundedness)} $\|\Phi_i(s)\|_2 \leq 1$
+    for all $s\in\mathcal{S}$, $i=1,\ldots,N$.
+\end{enumerate}
+\end{assumption}
+
+\begin{assumption}[Feature covariance]
+\label{assum:feature_cov}
+For each client $i$, let $\nu_i$ denote the marginal state distribution of
+client $i$'s local experience. The feature covariance
+$\Sigma_i \defeq \mathbb{E}_{s\sim\nu_i}[\Phi_i(s)\Phi_i(s)^{\mathrm{H}}]
+\succ 0$.
+
+This holds generically for random Fourier feature (RFF) encoders with
+continuous state distributions, since the induced features span a
+$D_i$-dimensional subspace with probability one when
+$|\mathrm{supp}(\nu_i)| \ge D_i$.
+\end{assumption}
+
+\begin{assumption}[Anchor set]
+\label{assum:anchor}
+The anchor set $\mathcal{S}_{\mathrm{ref}}=\{s_1,\ldots,s_m\}$ is
+drawn i.i.d.\ from a distribution $\nu_{\mathrm{ref}}$ with
+$\nu_i\ll\nu_{\mathrm{ref}}$ for all $i$, and $\lambda>0$.
+\end{assumption}
+
+\begin{remark}
+Assumption~\ref{assum:anchor} requires $\nu_i \ll \nu_{\mathrm{ref}}$ for all clients, ensuring that the anchor distribution covers each client's state support. Together with Assumption~\ref{assum:feature_cov}, it implies $\Sigma_{\mathrm{ref},i}\defeq\mathbb E_{s\sim\nu_{\mathrm{ref}}}[\Phi_i(s)\Phi_i(s)^{\mathrm H}]\succ0$: if $v^{\mathrm H}\Phi_i=0$ $\nu_{\mathrm{ref}}$-a.s., then the same holds $\nu_i$-a.s., contradicting $\Sigma_i\succ0$. In practice, this is approximated by drawing anchors from random rollouts in the shared environment. When clients operate in distinct regions of $\mathcal{S}$, the anchor set should be enlarged to cover all relevant regions.
+\end{remark}
+
+
+Under these assumptions, we first isolate the component of error that arises solely from representation heterogeneity, independent of the anchor-based compilation step. Lemma~\ref{lem:term_A} quantifies how geometric subspace misalignment translates into disagreement between client oracle predictors.
+
+\begin{lemma}[Representation bias]
+\label{lem:term_A}
+Under Assumption~\ref{assum:common_rkhs}, for any clients $i,j$ and action $a$,
+\[
+\|\hat Q_i(\cdot,a)-\hat Q_j(\cdot,a)\|_{\mathcal H}\le h_{ij}\defeq\min\{B\sin\theta_{ij},\;\varepsilon_i^{\mathrm{rep}}+\varepsilon_j^{\mathrm{rep}}\},
+\]
+and consequently
+\begin{align*}
+    |\hat Q_i(s,a)-\bar Q(s,a)|  &\le \bar h_i\defeq\sum_{j\ne i}\pi_jh_{ij} \\
+&\le 2B\sum_{j\neq i}\pi_j\sin(\theta_{ij})+\sum_{j\neq i}\pi_j(\varepsilon_i^{\mathrm{rep}}+\varepsilon_j^{\mathrm{rep}}),
+\end{align*}
+
+where $\bar Q=\sum_{j}\pi_j\hat Q_j$ is the weighted oracle mean. This term corresponds to component~(I) in the
+federation-gap decomposition.
+\end{lemma}
+
+
+Lemma~\ref{lem:term_A} characterizes the irreducible heterogeneity floor:
+even with perfect anchor conditioning and $\lambda=0$, federation cannot
+eliminate oracle disagreement induced by subspace misalignment and
+representation error. This geometric term forms the baseline component of the final federation-gap bound in Theorem~\ref{thm:fed_gap_main}.
+
+
+\begin{theorem}[Federation gap bound]
+\label{thm:fed_gap_main}
+Under Assumptions~\ref{assum:common_rkhs}--\ref{assum:anchor}, for each client $i$, any $(s,a)$, and regularization $\lambda>0$, let $X_i$ and $G_i$ be the anchor matrices, let $W_i^{\mathrm{glob}}$ be the weight returned by Algorithm~\ref{alg:fedqhd_heterogeneous}, compiled from the teacher formed by the learned client predictors. Then
+\begin{equation}
+\begin{split}
+|\Delta_i(s,a)|
+\le{}&
+\underbrace{\frac{\sqrt m}{\sqrt{\gamma_i+\lambda}}}_{\substack{\textbf{(II) anchor}\\\textbf{amplification}}}
+\left(
+\underbrace{\bar h_i}_{\substack{\textbf{(I) encoder}\\\textbf{heterogeneity}}}
++
+\underbrace{\bar\varepsilon^{\mathrm{est}}}_{\substack{\textbf{(IV) client}\\\textbf{estimation}}}
+\right)\\
+&+
+\underbrace{\frac{\lambda}{\gamma_i+\lambda}\|\hat W_i\|_F}_{\substack{\textbf{(III) ridge}\\\textbf{shrinkage}}}
++
+\underbrace{\rho_i(s)\|\hat W_i\|_F}_{\substack{\textbf{(V) anchor}\\\textbf{coverage}}},
+\end{split}
+\label{eq:fed_gap_bound}
+\end{equation}
+where $\gamma_i\defeq\lambda_{\min}^{+}(G_i)$, $\bar h_i=\sum_{j\ne i}\pi_jh_{ij}$, and
+\[
+\rho_i(s)\defeq\|(I-P_{\mathrm{row}(X_i)})\Phi_i(s)\|_2
+=\left(\|\Phi_i(s)\|_2^2-\mathbf k_i(s)^{\mathrm H}G_i^\dagger\mathbf k_i(s)\right)^{1/2}.
+\]
+In particular, $\rho_i(s)=0$ for all $s$ whenever $\mathrm{rank}(X_i)=D_i$.
+\end{theorem}
+
+
+\begin{proof}
+    See Appendix~\ref{app:proof_termB}.
+\end{proof}
+
+\begin{remark}
+\label{rem:m_scaling}
+Although Term~(II) contains $\sqrt m$, when $m\ge D_i$ and $X_i$ has full column rank, standard matrix concentration yields
+\[
+\gamma_i\ge\frac m2\lambda_{\min}(\Sigma_{\mathrm{ref},i})
+\quad\text{with probability at least }1-\delta
+\]
+once $m\ge 7\log(D_i/\delta)/\lambda_{\min}(\Sigma_{\mathrm{ref},i})$. Hence
+$\sqrt m/\sqrt{\gamma_i+\lambda}\le C_i\defeq\sqrt{2/\lambda_{\min}(\Sigma_{\mathrm{ref},i})}$, independently of $m$. When $m<D_i$, the theorem remains valid, but $\rho_i(s)$ is generally nonzero; it is the residual of projecting the feature vector at $s$ onto the span of the anchor features. Thus $m\ge D_i$ is sufficient to remove Term~(V), not necessary for accurate compilation on well-covered states. The bound applies separately at each federation round with the corresponding $\bar\varepsilon^{\mathrm{est}}$; it does not control the evolution of this error under subsequent local TD updates.
+\end{remark}
+
+\begin{corollary}[Zero-gap conditions]
+$\Delta_i\to0$ as $\lambda\to0$ if the client oracle projections agree ($\bar h_i=0$), the uploaded predictors match their oracles on the anchors ($\bar\varepsilon^{\mathrm{est}}=0$), and anchor matrices $X_i$ has full column rank($\rho_i\equiv0$).
+\end{corollary}
+
+
+\begin{corollary}[Heterogeneity-dominated regime]
+\label{col:phase_transition}
+Suppose $m\ge D_i$ and $\mathrm{rank}(X_i)=D_i$, so that $\rho_i\equiv0$. By Remark~\ref{rem:m_scaling}, $\sqrt m/\sqrt{\gamma_i+\lambda}\le C_i$ with high probability. Sending $\lambda\to0$ in Theorem~\ref{thm:fed_gap_main} gives
+\[
+|\Delta_i(s,a)|\le C_i\bigl(\bar h_i+\bar\varepsilon^{\mathrm{est}}\bigr).
+\]
+In this regime the federation gap is governed by encoder heterogeneity and the estimation error of the learned client predictors.
+\end{corollary}
+
+
+Theorem~\ref{thm:fed_gap_main} separates encoder heterogeneity, anchor amplification, ridge shrinkage, client estimation error, and anchor coverage. The estimation and heterogeneity terms pass through the same ridge sensitivity factor, while the coverage term vanishes when $X_i$ has full column rank.
+
+
+
+%% Experiments
+
+% Main-text tables of Sec. 7 (generated by scripts/make_v3_outputs.py, copied to paper/tables/).
+% They are input here so that the double-column floats can be placed at the top of the pages of
+% Sec. 7 (a table* can only appear on a page after the one where it is defined).
+% table generated by scripts/make_v3_outputs.py (table_eval_homo)
+\begin{table}[t]
+\centering
+\caption{Q1, shared encoder: greedy return of the final policies ($\epsilon{=}0$; mean $\pm$ std over 5 seeds). \textbf{Bold}: best non-reference method; $^\dagger$: pooled-data reference; $^\S$: peak of the training curve, which later degrades (Fig.~\ref{fig:learning_curve}).}
+\label{tab:eval_homo}
+\setlength{\tabcolsep}{2.5pt}
+\footnotesize
+\begin{tabular}{l rrrr}
+\toprule
+Method & CartPole & Acrobot & LunarLander & MountainCar \\
+\midrule
+Indep. QHD & $487.5{\scriptstyle\pm27.9}$ & $-120.2{\scriptstyle\pm32.8}$ & $195.1{\scriptstyle\pm18.7}$ & $-153.5{\scriptstyle\pm6.9}$ \\
+FedAvg-DQN & $342.6{\scriptstyle\pm193.3}$ & $-76.5{\scriptstyle\pm4.6}$ & $\mathbf{282.1{\scriptstyle\pm6.5}}$ & $\mathbf{-100.9{\scriptstyle\pm2.4}}$ \\
+FedProx-DQN & $200.7{\scriptstyle\pm189.2}$ & $-77.4{\scriptstyle\pm3.2}$ & $270.5{\scriptstyle\pm19.7}$ & $-200.0{\scriptstyle\pm0.0}$ \\
+Distill-KL & $182.9{\scriptstyle\pm88.1}$ & $\mathbf{-74.4{\scriptstyle\pm2.4}}$ & $-40.8{\scriptstyle\pm225.8}$ & $-121.9{\scriptstyle\pm10.3}$ \\
+FedHPD & $462.7{\scriptstyle\pm41.3}$ & $-261.1{\scriptstyle\pm54.9}$ & $61.1{\scriptstyle\pm28.4}$ & $-200.0{\scriptstyle\pm0.0}$ \\
+FedHQL-DQN & $158.9{\scriptstyle\pm115.7}$ & $-86.7{\scriptstyle\pm14.4}$ & $159.1{\scriptstyle\pm25.2}^{\S}$ & $-136.7{\scriptstyle\pm17.0}$ \\
+FedHQL-QHD & $497.7{\scriptstyle\pm4.4}$ & $-105.3{\scriptstyle\pm12.6}$ & $212.2{\scriptstyle\pm9.7}$ & $-149.9{\scriptstyle\pm4.2}$ \\
+FedQHD & $\mathbf{500.0{\scriptstyle\pm0.0}}$ & $-89.6{\scriptstyle\pm5.9}$ & $220.2{\scriptstyle\pm7.5}$ & $-149.4{\scriptstyle\pm3.7}$ \\
+\midrule
+Pooled QHD$^\dagger$ & $494.3{\scriptstyle\pm12.7}$ & $-135.2{\scriptstyle\pm44.2}$ & $198.6{\scriptstyle\pm14.1}$ & $-135.7{\scriptstyle\pm10.0}$ \\
+Pooled DQN$^\dagger$ & $155.1{\scriptstyle\pm20.6}^{\S}$ & $-73.6{\scriptstyle\pm0.2}^{\S}$ & $185.5{\scriptstyle\pm21.4}^{\S}$ & $-122.7{\scriptstyle\pm4.3}^{\S}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% table generated by scripts/make_v3_outputs.py (table_eval_hetero)
+\begin{table}[t]
+\centering
+\caption{Q2, heterogeneous encoders: greedy return of the final policies ($\epsilon{=}0$; mean $\pm$ std over 5 seeds). Notation as in Table~\ref{tab:eval_homo}.}
+\label{tab:eval_hetero}
+\setlength{\tabcolsep}{2.5pt}
+\footnotesize
+\begin{tabular}{l rrrr}
+\toprule
+Method & CartPole & Acrobot & LunarLander & MountainCar \\
+\midrule
+Indep. QHD & $472.5{\scriptstyle\pm38.1}$ & $-98.8{\scriptstyle\pm8.7}$ & $151.8{\scriptstyle\pm54.9}$ & $-157.3{\scriptstyle\pm7.1}$ \\
+Trunc-QHD & $331.0{\scriptstyle\pm53.6}$ & $-146.3{\scriptstyle\pm39.9}$ & $39.5{\scriptstyle\pm30.1}$ & $-146.1{\scriptstyle\pm9.7}$ \\
+Distill-KL & $204.0{\scriptstyle\pm85.1}$ & $\mathbf{-78.2{\scriptstyle\pm2.0}}$ & $67.6{\scriptstyle\pm186.5}$ & $-151.2{\scriptstyle\pm16.2}$ \\
+Distill-MSE & $170.3{\scriptstyle\pm45.4}$ & $-109.0{\scriptstyle\pm64.4}$ & $29.7{\scriptstyle\pm66.4}$ & $-145.9{\scriptstyle\pm17.3}$ \\
+FedHPD & $250.2{\scriptstyle\pm75.7}$ & $-282.6{\scriptstyle\pm116.1}$ & $53.6{\scriptstyle\pm37.6}$ & $-200.0{\scriptstyle\pm0.0}$ \\
+FedHQL-DQN & $170.8{\scriptstyle\pm63.3}$ & $-158.3{\scriptstyle\pm49.8}$ & $-54.2{\scriptstyle\pm89.4}$ & $-167.8{\scriptstyle\pm16.6}$ \\
+FedHQL-QHD & $489.1{\scriptstyle\pm14.7}$ & $-117.0{\scriptstyle\pm51.3}$ & $144.3{\scriptstyle\pm21.8}$ & $-150.3{\scriptstyle\pm7.1}$ \\
+FedQHD & $\mathbf{500.0{\scriptstyle\pm0.0}}$ & $-86.2{\scriptstyle\pm3.9}$ & $\mathbf{195.0{\scriptstyle\pm27.9}}$ & $\mathbf{-131.9{\scriptstyle\pm14.9}}$ \\
+\midrule
+Pooled QHD$^\dagger$ & $500.0{\scriptstyle\pm0.0}$ & $-89.3{\scriptstyle\pm2.8}$ & $136.0{\scriptstyle\pm19.4}$ & $-118.5{\scriptstyle\pm0.9}$ \\
+Pooled DQN$^\dagger$ & $163.3{\scriptstyle\pm99.9}$ & $-69.2{\scriptstyle\pm1.6}$ & $34.0{\scriptstyle\pm51.2}^{\S}$ & $-149.1{\scriptstyle\pm12.3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\section{Experiments}
+\label{sec:experiments}
+
+
+We evaluate FedQHD on four continuous-control benchmarks under both
+homogeneous and heterogeneous encoder settings. Our experiments address:
+\textbf{(Q1)} Does FedQHD improve policy learning over independent
+training and existing federated RL baselines?
+\textbf{(Q2)} Under heterogeneous encoders, can anchor-based aggregation
+recover a meaningful shared value function?
+\textbf{(Q3)} Does FedQHD reduce computation compared with
+backpropagation-based and distillation-based federation?
+\textbf{(Q4)} How does the encoder dimension D affect FedQHD quality?
+\textbf{(Q5)} Does federation still help when the total number of environment interactions is fixed?
+
+The full experimental setup and hyperparameters, the training-return, learning-speed and wall-clock tables, the learning curves, the anchor-count ablation and the fixed-budget scalability study are in \supp{} (Appendices~\ref{app:exp}--\ref{subsec:scalability}).
+
+
+
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/cost_accuracy.pdf}
+  \caption{Normalized greedy return vs.\ wall-clock time per run (log scale). Indep.: Independent QHD; $^\star$: timed on a faster machine.}
+  \label{fig:cost}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/ablation1_vary_D.pdf}
+  \caption{Ablation over the encoder dimension $D$ on CartPole ($m=4D$): (a) training curves; (b) compilation error $\mathcal{E}_i=\mathrm{RMSE}(Q_i,Q^\star)$ on held-out states with the $D^{-1/2}$ reference; (c) policy value gap $V(\pi_{\mathrm{ref}})-V(\pi_i)$.}
+  \label{fig:ablation1}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/scalability_main.pdf}
+  \caption{Greedy return vs.\ number of clients $N$ at a fixed total budget of $5E$ client-episodes ($5E/N$ per client; mean $\pm$ std over 5 seeds). Dotted: solved threshold.}
+  \label{fig:scal_main}
+\end{figure}
+
+\subsection{Experimental Setup}
+\label{subsec:exp_setup}
+
+We conduct FedQHD on four continuous-state and discrete-action control benchmarks from OpenAI Gym~\citep{brockman2016openai}: \texttt{CartPole-v1}, \texttt{Acrobot-v1}, \texttt{LunarLander-v3} and \texttt{MountainCar-v0}.
+
+In homogeneous experiments, all clients share a random Fourier feature (RFF) encoder of dimension $D=10{,}000$ and fixed bandwidth $\sigma$. 
+In heterogeneous experiments, each client independently samples an RFF encoder with bandwidth $\sigma_i \sim \mathrm{Unif}[0.5\sigma_0,1.5\sigma_0]$ and dimension $D_i$ assigned cyclically from $\{500,1000,2000,5000\}$. All anchor-based methods (FedQHD, the heterogeneous Pooled QHD reference, the distillation baselines and FedHPD) share one server-constructed anchor set of $m=10{,}000$ states, collected once before training from random-action rollouts, so that $m>\max_i D_i$ for every client. Because rollout states concentrate on a low-dimensional region of the state space, the anchor feature matrix is nevertheless numerically rank-deficient ($\mathrm{rank}(X_i)<D_i$). The experiments therefore sit in the regime covered by Theorem~\ref{thm:fed_gap_main} through the anchor-coverage term~(V) rather than the full-rank condition: compilation is accurate on states that the anchors cover at the encoder's bandwidth scale (Remark~\ref{rem:m_scaling}). On CartPole and LunarLander the compile is a warm-start variant that keeps the local readout outside the anchor span (Appendix~\ref{app:warmstart}). Appendix~\ref{app:exp} reports the effective rank of $X_i$ and the coverage residual $\rho_i$ on visited states, and Appendix~\ref{app:ablation_m} studies the anchor count $m$ and the anchor distribution.
+
+Each environment has one training budget that is shared by all methods and fixed in advance by a rule applied to the pooled-data references (Appendix~\ref{app:exp}): 600 episodes for CartPole and MountainCar, 1000 for Acrobot and 1500 for LunarLander, always with $N=5$ clients. Hyperparameters are tuned on seeds 0--2, and all results are reported on 5 disjoint evaluation seeds (42--46). Time-limit truncation is bootstrapped rather than treated as termination~\citep{pardo2018time}.
+
+
+
+
+We compare FedQHD against the following methods.
+\emph{QHD-client baselines}, which use the same QHD agents and differ from FedQHD only in how clients share information:
+(i) Independent QHD: each client trains its own QHD agent on its own environment for the full budget, without communication;
+(ii) Truncate FedAvg-QHD (heterogeneous setting only): client readouts $W_i$ are zero-padded to dimension $10^4$, averaged coordinate-wise, and truncated back to $D_i$; with a shared encoder this is identical to FedQHD, so it is omitted from the homogeneous setting;
+(iii) FedHQL~\citep{fan2023fedhql} with QHD clients: server-side rollouts, an upper-confidence aggregate of the client Q-values, and regression of each client toward it.
+\emph{Deep RL baselines}:
+(iv) FedAvg-DQN~\citep{jin2022federated} and (v) FedProx-DQN~\citep{li2020federated} ($\mu=0.01$) in the homogeneous setting;
+(vi) Distillation FedDQN: clients with different MLP widths distill toward an anchor-set teacher given by the softmax of the averaged client Q-values (KL loss), plus a communication-matched variant that uses an MSE loss on the same anchors, teacher and interval as FedQHD;
+(vii) FedHQL~\citep{fan2023fedhql} with DQN clients, as in the original paper;
+(viii) FedHPD~\citep{jiang2025fedhpd}: REINFORCE clients with heterogeneous architectures that distill toward the averaged policy on the shared anchor set.
+\emph{Centralized references}$^\dagger$, which pool the raw transitions of all clients and are therefore not federated:
+Pooled QHD (homogeneous: one QHD agent trained on all clients' transitions; heterogeneous: each client encoder $\Phi_i$ trained on the pooled transitions) and Pooled DQN (pooled-data DQN with the client architectures). These references see $N$ times more updates per episode than any client and are reported for context; they are not guaranteed upper bounds for federated methods.
+Two variants of FedQHD that isolate the aggregation frequency and the closed-form compile are reported in the \suppadj{}aggregation ablation (Table~\ref{tab:ablation_agg}). Implementation details for every baseline are in Appendix~\ref{app:exp}.
+
+We report (i) average reward, in two forms: the \emph{greedy return} (mean return of each client's final greedy policy, $\epsilon=0$, over 10 evaluation episodes per client), our primary metric, and the \emph{training return} (mean $\epsilon$-greedy episodic return across clients over the last 100 training episodes), together with the area under the learning curve and the episodes needed to reach the solved threshold, which reflect learning speed under the fixed budget; (ii) compilation error $\mathcal{E}_i$: the RMSE between the compiled Q-function and $Q^\star$ on held-out evaluation states (Sec.~\ref{subsec:fed_gap}; the computation of $Q^\star$ is described in Appendix~\ref{app:exp}); and
+(iii) policy value gap: the return difference between the greedy
+policy of the reference agent used to define $Q^\star$ and the greedy policy induced by the compiled Q-function.
+
+
+\subsection{Results}
+\label{sec:results}
+% NUMBERS: v3_5seed (seeds 42--46), checked against results/revision/v3_5seed/tables.md.
+We answer each research question with one table or figure. Tables~\ref{tab:main_results}--\ref{tab:threshold_results} in \supp{} report the training return, the area under the learning curve and the episodes to the solved threshold.
+
+\paragraph{Q1: Does federation help, and how does FedQHD compare with federated RL baselines? (Table~\ref{tab:eval_homo})}
+With a shared encoder, federation never hurts and helps most where a single learner is unreliable. FedQHD matches or exceeds Independent QHD in all four environments. The gain is largest on Acrobot ($-89.6$ vs.\ $-120.2$), where independent runs vary widely, and smallest on CartPole, where one client already solves the task (500 vs.\ 487.5). This pattern is what pooling the TD updates of $N$ explorers through readout averaging should produce: it reduces variance rather than adding capacity. The same view explains the learning-speed results: FedQHD has the largest area under the learning curve in 7 of the 8 settings. Against the deep federated baselines, the outcome splits by task. FedQHD is best on CartPole, but FedAvg-DQN is better on Acrobot, LunarLander and MountainCar (e.g.\ 282.1 vs.\ 220.2 on LunarLander), and Distill-KL is better on Acrobot and MountainCar. These baselines run with untuned rl-baselines3-zoo parameters and a fixed federation interval, whereas FedQHD's interval is tuned, so their advantage is not a tuning artifact. It points to the representation instead: a fixed random-feature encoder with a linear readout cannot match learned features on these tasks. The heterogeneity-oriented baselines, run here with a shared encoder, do not change this picture. FedHQL-QHD uses the same QHD clients as FedQHD but aggregates through an upper-confidence target, and it is at or below FedQHD in every environment (e.g.\ $-105.3$ vs.\ $-89.6$ on Acrobot), so the gap comes from the aggregation rule rather than from the client model. FedHPD solves only CartPole (462.7), and FedHQL-DQN is competitive on Acrobot and MountainCar ($-86.7$ and $-136.7$) but collapses on LunarLander after a peak of 159.1 (reported in Table~\ref{tab:eval_homo}; its final greedy return is $-264.3$). Finally, more data does not dominate either. Pooling all transitions into one learner (Pooled QHD$^\dagger$, Pooled DQN$^\dagger$) is not an upper bound either, because hyperparameters tuned for one agent's data rate do not transfer to $N$ times more data; Pooled DQN$^\dagger$ collapses on LunarLander after an early peak.
+
+\paragraph{Q2: Can anchor-based compilation federate heterogeneous encoders? (Table~\ref{tab:eval_hetero})}
+The QHD-client methods (Trunc-QHD and FedHQL-QHD) share the agents, anchors and federation interval with FedQHD and differ only in how the anchor teacher is mapped back to each client, so they isolate the aggregation step. Averaging unaligned RFF coordinates (Trunc-QHD) is worse than not communicating in 3 of 4 environments (e.g.\ 39.5 vs.\ 151.8 on LunarLander), so aggregation has to happen in function space. Function-space aggregation alone is not enough either. Regressing toward an upper-confidence aggregate (FedHQL-QHD) is below the closed-form compile in all four environments, and in the \suppadj{}aggregation ablation a gradient-based fit of the identical anchor teacher at a comparable cost is below it in three environments and ties only on CartPole (Table~\ref{tab:ablation_agg}). The anchor diagnostics suggest why the exact solve matters. At the tuned $\lambda$ only 3--135 singular directions of $X_i$ exceed $\lambda$, so the ridge solve projects the teacher onto a small, well-conditioned subspace (Terms~(II)--(III) of Theorem~\ref{thm:fed_gap_main}), whereas a fixed number of gradient steps fits it only approximately. Methods with learned client networks win only on Acrobot (Distill-KL, $-78.2$). Elsewhere they fall far behind and vary strongly across seeds (e.g.\ Distill-KL $67.6\pm186.5$ on LunarLander), which is consistent with iterative distillation toward a moving Bellman target being unstable. Heterogeneity itself costs FedQHD little. Its heterogeneous returns match or exceed the shared-encoder ones on CartPole, Acrobot and MountainCar and are lower only on LunarLander (195.0 vs.\ 220.2), although the two settings use separately tuned hyperparameters.
+
+\paragraph{Q3: Does FedQHD reduce computation? (Figure~\ref{fig:cost})}
+Figure~\ref{fig:cost} plots each method's greedy return, min--max normalized per environment and averaged over environments, against its wall-clock time per run. The time is the geometric mean over the environments in which every plotted method was timed on the same machine (MountainCar with a shared encoder; Acrobot and MountainCar with heterogeneous encoders). FedHQL-DQN$^\star$ (shared encoder) was timed on a faster machine, so its time is an underestimate. FedQHD replaces backpropagation with linear TD updates and the per-round iterative teacher fitting of distillation with one ridge solve. With heterogeneous encoders this makes it the best trade-off among the federated methods: the distillation and FedHQL-DQN baselines take about $6\times$ as long for a lower return, and only Trunc-QHD and Independent QHD are faster, both with lower returns. With a shared encoder, FedQHD is the fastest federated method, while FedAvg-DQN reaches a higher normalized return (0.88 vs.\ 0.81) at about $5\times$ the time. The cost of FedQHD is driven by the encoder dimension, not by the compile: the heterogeneous runs ($D_i\le5000$) take 0.29--0.79 times as long as the homogeneous ones ($D=10{,}000$). Times were measured with many jobs running concurrently on a shared server, so they indicate relative rather than absolute cost; per-environment times are in \suppadj{}Table~\ref{tab:computation_cost}.
+
+\paragraph{Q4: How does the encoder dimension affect FedQHD? (Figure~\ref{fig:ablation1})}
+To isolate the compile step, the ablation compiles the reference value function $Q^\star$ directly into each client's features ($m=4D$, so $\rho_i\equiv0$). The heterogeneity and estimation terms then vanish, and the error is governed by the representation error of the RFF map. The compilation error falls with slope $-0.525$ in $\log D$, matching the $\mathcal{O}(D^{-1/2})$ random-feature rate~\citep{rahimi2007random}. Representation therefore sets a floor that federation cannot remove, and this floor plausibly also limits FedQHD where learned-feature baselines win in Q1. Control quality follows the error only loosely. The final return rises from about 40--120 at $D=16$ to 460--490 at $D\ge1024$, but the policy value gap is not monotone in $D$, because a greedy policy depends only on the ordering of action values. The analogous transition in the anchor count $m$ is in \supp.
+
+\paragraph{Q5: Does federation help at a fixed interaction budget? (Figure~\ref{fig:scal_main})}
+% NUMBERS: budget_v3 (5E, seeds 42--46), greedy return, 848afe results/revision/budget_v3.
+In the main experiments every added client brings its own episodes, so part of the benefit of federation could come from more data. Here the total budget is fixed and split over $N$ clients, so a gain with $N$ can only come from parallel exploration and aggregation. With a shared encoder, FedQHD matches or exceeds Independent QHD at every $N>1$. It improves steadily with $N$ ($-142.5$ to $-85.4$ on Acrobot, $-193.7$ to $-129.6$ on MountainCar), and the advantage appears early on Acrobot ($-97.5$ vs.\ $-148.4$ at $N=2$). A single long run is unreliable on these sparse-reward tasks (large spread at $N=1$, no goal reached at $N\le2$ on MountainCar), and averaging the readouts of several shorter runs pools their exploration. Heterogeneous FedQHD is best at every $N$ on MountainCar and close to the shared encoder on Acrobot, so the compile does not lose this benefit. CartPole and LunarLander are in Appendix~\ref{subsec:scalability}; there the heterogeneous compile declines with $N$ on LunarLander.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented FedQHD, a federated $Q$-learning framework that replaces
+parameter-space synchronization with closed-form function-space
+aggregation for linear-in-parameter hyperdimensional (random-feature)
+value representations. With a shared encoder, FedQHD reduces exactly to
+weighted averaging of local readout matrices, recovering FedAvg in
+closed form. With heterogeneous encoders, the server aggregates client
+$Q$-values on a shared anchor-state interface, and each client compiles
+the resulting teacher into its local representation via a one-shot
+ridge projection---avoiding per-round iterative distillation and
+gradient-based teacher--student optimization. We further derived a
+pointwise bound on the federation gap controlled by encoder heterogeneity,
+anchor-set conditioning and coverage, ridge shrinkage, and client estimation
+error. The condition $m\geq D_i$ is sufficient to eliminate the coverage
+term, but is not necessary on well-covered states. On four
+continuous-state, discrete-action benchmarks, FedQHD learns fastest
+among the federated methods in most settings and attains the best final
+greedy return in half of them, most clearly with heterogeneous encoders,
+while DQN-based methods remain better on Acrobot and on two
+shared-encoder tasks. It requires less computation than the DQN-based
+federated baselines on three of the four tasks. The empirical
+dependence of the compilation error on encoder dimension matches the
+random-feature rate used in our analysis.
+Extending closed-form heterogeneous federation to learned encoders,
+richer observation spaces, and actor--critic settings remains an
+important direction for future work.
+%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%% The next two lines define, first, the bibliography style to be
+%%% applied, and, second, the bibliography file to be used.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{main}
+
+\appendix
+\section{QHD Semi-Gradient Update}
+\label{app:qhd_update}
+
+For completeness, we record the semi-gradient TD update rule used by
+QHD~\citep{ni2022qhd}. Given a transition $(s, a, r, s')$, a delayed
+target weight $W_i^-$, and learning rate $\eta$, define the bootstrapped
+target
+\begin{gather*}
+    y \;=\; r + \gamma\,\Re\!\bigl(\Phi_i(s')^{\mathrm H}\,\mathbf w^{-}_{i,a^\star}\bigr),\\
+    a^\star = \arg\max_{a'\in\mathcal{A}} Q_i(s', a').
+\end{gather*}
+The semi-gradient update on the readout vector for action $a$ is
+\[
+    \mathbf w_{i,a} \;\leftarrow\; \mathbf w_{i,a}
+    + \eta\,\bigl(y - Q_i(s,a)\bigr)\,\Phi_i(s).
+\]
+The target weights $W_i^-$ are periodically synchronized with $W_i$, in
+the standard fashion of off-policy $Q$-learning with target networks.
+
+
+\section{Experimental Setup} 
+\label{app:exp}
+For homogeneous experiments, all clients share a random Fourier feature (RFF) encoder of dimension $D=10{,}000$ with fixed bandwidth $\sigma$:$
+\Phi(s)=\sqrt{2/D}\,\big[\cos(\omega_1^\top s+b_1),\dots,\cos(\omega_D^\top s+b_D)\big]^\top$ applied to the normalized state, with $\omega_k\sim\mathcal N(0,2g\,I)$, $g=1/(2\sigma^2)$, and $b_k\sim\mathrm{Unif}[0,2\pi]$ (in the implementation the heterogeneity is drawn on the kernel parameter, $g_i\sim\mathrm{Unif}[0.5g_0,1.5g_0]$). These features are real ($\mathbb K=\mathbb R$) and satisfy $\|\Phi(s)\|_2^2\le2$; Assumption~\ref{assum:common_rkhs}(iii) holds after rescaling $\Phi$ by $1/\sqrt2$, which rescales $W$ and leaves $Q$ unchanged. For heterogeneous experiments, client $i$ independently samples $\Phi_i$ with bandwidth $\sigma_i\!\sim\!\mathrm{Unif}[0.5\sigma_0,1.5\sigma_0]$ and dimension $D_i$ assigned cyclically from $\{500,1000,2000,5000\}$ (for $N=5$: $500$, $1000$, $2000$, $5000$, $500$). The anchor set $\mathcal{S}_{\text{ref}}$ contains $m=10{,}000$ states collected once, before training, from uniformly random-action rollouts with a dedicated random stream, so every anchor-based method in a given seed uses the same anchors. The ridge parameter $\lambda$ and the compile mode are tuned per environment (Table~\ref{tab:hparams}), except that CartPole and LunarLander use the warm-start compile with $\lambda=10^{-2}$ instead of the tuned $\lambda=1$ (Appendix~\ref{app:warmstart}). Besides the standard compile, which overwrites $W_i$ with the ridge solution, we consider a warm-start compile, $W_i\leftarrow\arg\min_W\|X_iW-Q^{\mathrm{glob}}_{\mathrm{ref}}\|_F^2+\lambda\|W-W_i\|_F^2$, which is also closed-form and keeps the part of the local readout outside the anchor span. % NUMBERS: main_v3 diagnostics of FedQHD (heterogeneous), seeds 42--46.
+With rollout anchors, $X_i$ is numerically rank-deficient although $m=10{,}000>D_i$. Its rank is a fraction of $D_i$ that decreases with $D_i$: about 0.90--0.17 of $D_i$ for $D_i=500$--$5000$ on CartPole, 0.98--0.19 on Acrobot, 1.0--0.80 on LunarLander, and only 0.10--0.01 on MountainCar, whose two-dimensional state limits the spectrum of the RFF kernel. At the tuned ridge parameter, only a few directions have squared singular values above $\lambda$: 27--40 (CartPole), 24--30 (Acrobot), 81--135 (LunarLander) and 3 (MountainCar). The compile thus effectively fits the teacher in a low-dimensional subspace and leaves the remaining directions to the local readout (or shrinks them, depending on the compile mode). The relative coverage residual $\rho_i(s)/\|\Phi_i(s)\|$ on visited states is small on average, with a mean over aggregation rounds of at most 0.03 in every environment. Its maximum over visited states is at most 0.04 on CartPole and MountainCar but 0.58 on LunarLander and 0.84 on Acrobot, so some visited states lie outside the span of the anchor features. These runs are therefore in the covered but rank-deficient regime of Theorem~\ref{thm:fed_gap_main} (Remark~\ref{rem:m_scaling}), not in the full-rank regime of Corollary~\ref{col:phase_transition}.
+
+\paragraph{Reference value function $Q^\star$ and client oracle.} The true $Q^\star$ is not available for these continuous-state tasks, so the ablations use the action-value function of a converged reference policy as a proxy. On CartPole, a single-agent QHD reference ($D=2048$, 1000 episodes) reaches the maximum return $V(\pi_{\mathrm{ref}})=500$; $Q^\star(s,a)$ is then computed by simulating the CartPole dynamics from state $s$, taking action $a$, and following $\pi_{\mathrm{ref}}$ greedily, accumulating the discounted return ($\gamma=0.99$, horizon 300; the dynamics and $\pi_{\mathrm{ref}}$ are deterministic, so one rollout suffices). On LunarLander, whose Box2D simulator cannot be reset to an arbitrary state, we use the reference agent's own Q-function ($D=8192$, 3000 episodes, $V(\pi_{\mathrm{ref}})\approx197$). Thus $Q^\star$ is $Q^{\pi_{\mathrm{ref}}}$ for a near-optimal $\pi_{\mathrm{ref}}$ rather than the exact optimal value. The client oracle $\hat Q_i$ is approximated by the (essentially unregularized, $\lambda=10^{-10}$) least-squares fit of $Q^\star$ on client $i$'s features over the training anchors. Compilation errors are evaluated on 400 held-out states drawn with a different random seed from the same rollout distribution. The policy value gap compares $V(\pi_{\mathrm{ref}})$ with the return of the greedy policy of the compiled Q-function, averaged over 30 evaluation episodes.
+
+\paragraph{Protocol.} All runs use $N=5$ clients, uniform federation weights $\pi_i=1/N$, and one episode budget per environment shared by all methods. The budget was fixed before the evaluation runs: for the selected centralized reference of each environment and setting, we take the mean learning curve over the tuning seeds (1500 episodes) and choose the smallest $E\in\{300,600,1000,1500\}$ at which the mean return over episodes $[E-100,E)$ has recovered at least 95\% of the improvement from the first 100 episodes to the best 100-episode window; the environment's budget is the larger of its two settings. This gives 600 (CartPole), 1000 (Acrobot), 1500 (LunarLander) and 600 (MountainCar) episodes. Each client environment is seeded separately. Time-limit truncations bootstrap from the next state, and only true terminations stop the bootstrap~\citep{pardo2018time}. Results are reported on evaluation seeds 42--46, disjoint from tuning seeds 0--2. The greedy return is the mean over 10 episodes per client with $\epsilon=0$, run after training.
+
+\paragraph{QHD agents.} QHD clients perform the online semi-gradient Q-learning update of Appendix~\ref{app:qhd_update} on every transition, with the bootstrap target computed from the current readout. There is no replay buffer, and the target-weight synchronization used in the analysis is not used in the experiments. Exploration is $\epsilon$-greedy with $\epsilon$ decayed multiplicatively per episode from 1.0 to a floor of 0.001. FedQHD's hyperparameters (learning rate, $\epsilon$-decay, discount, kernel parameter and federation interval $K$; in the heterogeneous setting also $\lambda$ and the compile mode) were tuned per environment and setting on the tuning seeds, in two stages (first the agent parameters with $K$ fixed, then $K\in\{10,25,50,100\}$). The QHD-client baselines Independent QHD, Truncate FedAvg-QHD, FedQHD-GD and FedHQL with QHD clients use exactly FedQHD's tuned parameters, so they differ from FedQHD only in the federation step. FedQHD ($K{=}1$) and the centralized QHD references (Pooled QHD, both settings) change the effective update rate per episode, so their learning rate and $\epsilon$-decay were re-tuned on the tuning seeds over $\eta\in\{0.05,0.1,0.2,0.5\}$ and $d_\epsilon\in\{0.95,0.99,0.995\}$, with the remaining parameters taken from FedQHD. Table~\ref{tab:hparams} lists the selected values.
+
+\paragraph{Deep RL baselines.} All DQN-family methods use, for each environment, the hyperparameters of rl-\allowbreak baselines3-\allowbreak zoo~\citep{raffin2020rlzoo} unchanged (Huber loss, hard target updates, train frequency and gradient steps, linear $\epsilon$ schedule over environment steps, and a $[256,256]$ MLP in the homogeneous setting). In the heterogeneous setting, clients use two-layer MLPs whose widths are assigned cyclically from $\{64,\allowbreak 128,\allowbreak 256,\allowbreak 512\}$. None of these parameters were tuned for this paper.
+The DQN federation interval is fixed to $K=25$ episodes and the FedProx coefficient to $\mu=0.01$. Since FedQHD's interval $K$ is tuned and the DQN interval is not, this asymmetry favours FedQHD. Distillation FedDQN uses a softmax teacher with temperature $\tau$ over the averaged client Q-values on the anchors and a KL loss; its variant matched to FedQHD in communication uses an MSE loss with FedQHD's interval. FedHQL follows~\citet{fan2023fedhql}: server rollouts, an upper confidence aggregate $\bar Q+\lambda\,Q_{\mathrm{std}}$ of the client Q-values, and 64 regression steps per round. FedHPD follows Algorithm~1 of~\citet{jiang2025fedhpd}: REINFORCE clients with the architectures and learning rates of the original paper (its CartPole configurations are reused for Acrobot and MountainCar), and every 5 episodes one KL step toward the averaged policy on the public state set. Here the public set is our anchor set rather than states generated by a pretrained virtual agent. In the tables, Distill-KL and Distill-MSE denote the two distillation variants, FedHQL-DQN and FedHQL-QHD denote FedHQL with DQN and with QHD clients, and Trunc-QHD denotes Truncate FedAvg-QHD. On LunarLander, Pooled DQN$^\dagger$ peaks early and then collapses on every seed in both settings (with heterogeneous encoders: peak 100-episode average $34.0$, last 100 episodes $-496.3$). For this reference we therefore report the peak of the training curve ($^\S$) instead of the final policy.
+
+\begin{table}[t]
+\centering
+\caption{Selected QHD hyperparameters (tuned on seeds 0--2). Q1: homogeneous, Q2: heterogeneous. $\eta$: learning rate; $\gamma$: discount; $d_\epsilon$: per-episode $\epsilon$-decay; $g_0$: kernel parameter; $K$: federation interval (episodes); $\lambda$, mode: compile regularization and mode (Q2).}
+\label{tab:hparams}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{ll rrrrr rl}
+\toprule
+Env & Setting & $\eta$ & $\gamma$ & $d_\epsilon$ & $g_0$ & $K$ & $\lambda$ & mode \\
+\midrule
+CartPole    & Q1 & 0.5 & 0.99 & 0.99  & 1.0 & 50 & -- & -- \\
+            & Q2 & 0.5 & 0.99 & 0.995 & 1.0 & 50 & $10^{-2}$ & warm-start \\
+Acrobot     & Q1 & 0.1 & 0.99 & 0.9   & 1.0 & 10 & -- & -- \\
+            & Q2 & 0.1 & 0.99 & 0.95  & 0.5 & 10 & $10^{-2}$ & overwrite \\
+LunarLander & Q1 & 0.2 & 0.99 & 0.95  & 1.0 & 10 & -- & -- \\
+            & Q2 & 0.5 & 0.99 & 0.9   & 0.5 & 50 & $10^{-2}$ & warm-start \\
+MountainCar & Q1 & 0.2 & 0.99 & 0.99  & 1.0 & 25 & -- & -- \\
+            & Q2 & 0.2 & 0.99 & 0.99  & 1.0 & 10 & 10 & overwrite \\
+\midrule
+\multicolumn{9}{l}{\emph{Re-tuned references} ($\eta$ / $d_\epsilon$; other parameters as FedQHD)} \\
+\multicolumn{9}{l}{\quad FedQHD ($K{=}1$), Q1: CP 0.5/0.995, Acr 0.05/0.95, LL 0.2/0.95, MC 0.1/0.995} \\
+\multicolumn{9}{l}{\quad Pooled QHD, Q1: CP 0.5/0.99, Acr 0.1/0.95, LL 0.1/0.95, MC 0.5/0.995} \\
+\multicolumn{9}{l}{\quad Pooled QHD, Q2: CP 0.5/0.995, Acr 0.1/0.95, LL 0.5/0.95, MC 0.05/0.99} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Hardware.} The experiments ran on a shared server with an Intel Xeon w7-3455 CPU (48 cores) and two NVIDIA RTX 6000 Ada GPUs. All DQN-family clients train on the CPU. Up to about 44 jobs ran concurrently on this server, so wall-clock times are indicative: the relative cost of methods within an environment is more reliable than absolute minutes. Some seeds of several DQN-family runs and of the added shared-encoder FedHPD and FedHQL runs were executed on a second, faster machine; the affected cells are marked $^\star$ in Table~\ref{tab:computation_cost}. Returns do not depend on the machine, but those wall-clock times are not comparable, so the return-vs.-time comparison of Figure~\ref{fig:cost} uses only environments in which every other method was timed on that server. The exception is FedHQL-DQN with a shared encoder ($^\star$ in Figure~\ref{fig:cost}), which was timed on the faster machine in three of the four environments, including MountainCar. Its plotted time therefore underestimates its cost on the shared server, so the comparison with FedQHD is conservative.
+
+
+\section{Performance Comparison}
+\label{app:performance}
+% table generated by scripts/make_v3_outputs.py (table_time)
+\begin{table*}[t]
+\centering
+\caption{Wall-clock time per run in minutes (mean $\pm$ std over 5 seeds). Notation as in Tables~\ref{tab:eval_homo} and~\ref{tab:eval_hetero}. $^\star$: at least one seed of this cell was timed on a different, faster machine; these times are not comparable with the others.}
+\label{tab:computation_cost}
+\setlength{\tabcolsep}{3.5pt}
+\footnotesize
+\begin{tabular}{l rr rr rr rr}
+\toprule
+ & \multicolumn{2}{c}{CartPole} & \multicolumn{2}{c}{Acrobot} & \multicolumn{2}{c}{LunarLander} & \multicolumn{2}{c}{MountainCar} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & Homo & Hetero & Homo & Hetero & Homo & Hetero & Homo & Hetero \\
+\midrule
+Indep. QHD & $13.8{\scriptstyle\pm1.5}$ & $3.0{\scriptstyle\pm0.1}$ & $38.9{\scriptstyle\pm2.7}$ & $14.3{\scriptstyle\pm1.2}$ & $115.1{\scriptstyle\pm10.3}$ & $32.2{\scriptstyle\pm6.0}$ & $7.5{\scriptstyle\pm1.8}$ & $\mathbf{1.9{\scriptstyle\pm0.4}}$ \\
+Trunc-QHD & {--} & $\mathbf{1.5{\scriptstyle\pm0.1}}$ & {--} & $\mathbf{14.1{\scriptstyle\pm4.8}}$ & {--} & $48.3{\scriptstyle\pm8.2}$ & {--} & $\mathbf{1.9{\scriptstyle\pm0.5}}$ \\
+FedAvg-DQN & $8.4{\scriptstyle\pm12.5}$$^{\star}$ & {--} & $88.4{\scriptstyle\pm5.9}$ & {--} & $246.8{\scriptstyle\pm79.7}$$^{\star}$ & {--} & $38.6{\scriptstyle\pm1.4}$ & {--} \\
+FedProx-DQN & $9.2{\scriptstyle\pm2.3}$$^{\star}$ & {--} & $120.7{\scriptstyle\pm6.3}$ & {--} & $139.4{\scriptstyle\pm90.9}$$^{\star}$ & {--} & $48.7{\scriptstyle\pm1.3}$ & {--} \\
+Distill-KL & ${4.5{\scriptstyle\pm1.0}}$$^{\star}$ & $5.4{\scriptstyle\pm1.5}$$^{\star}$ & $99.7{\scriptstyle\pm2.4}$ & $109.0{\scriptstyle\pm1.7}$ & $210.0{\scriptstyle\pm145.9}$$^{\star}$ & $216.0{\scriptstyle\pm141.0}$$^{\star}$ & $40.2{\scriptstyle\pm1.3}$ & $42.8{\scriptstyle\pm0.9}$ \\
+Distill-MSE & {--} & $5.7{\scriptstyle\pm1.2}$$^{\star}$ & {--} & $114.1{\scriptstyle\pm4.2}$ & {--} & $210.1{\scriptstyle\pm145.2}$$^{\star}$ & {--} & $46.9{\scriptstyle\pm1.9}$ \\
+FedHPD & $7.3{\scriptstyle\pm0.4}$ & $5.4{\scriptstyle\pm0.4}$ & ${5.8{\scriptstyle\pm1.5}}$$^{\star}$ & $48.1{\scriptstyle\pm11.6}$ & ${17.4{\scriptstyle\pm0.6}}$$^{\star}$ & $84.7{\scriptstyle\pm4.4}$ & $7.7{\scriptstyle\pm0.2}$ & $8.3{\scriptstyle\pm1.7}$ \\
+FedHQL-DQN & $16.1{\scriptstyle\pm1.9}$ & $6.2{\scriptstyle\pm0.8}$$^{\star}$ & $27.7{\scriptstyle\pm3.8}$$^{\star}$ & $110.9{\scriptstyle\pm1.4}$ & $116.1{\scriptstyle\pm19.2}$$^{\star}$ & $214.1{\scriptstyle\pm147.5}$$^{\star}$ & $11.3{\scriptstyle\pm1.6}$$^{\star}$ & $43.2{\scriptstyle\pm1.0}$ \\
+FedHQL-QHD & $22.8{\scriptstyle\pm0.9}$ & $4.0{\scriptstyle\pm0.1}$ & $28.6{\scriptstyle\pm1.3}$$^{\star}$ & $37.9{\scriptstyle\pm10.2}$ & $55.7{\scriptstyle\pm1.7}$$^{\star}$ & $37.5{\scriptstyle\pm8.5}$ & $20.3{\scriptstyle\pm0.9}$ & $7.3{\scriptstyle\pm1.5}$ \\
+FedQHD & $14.1{\scriptstyle\pm1.6}$ & $7.0{\scriptstyle\pm0.9}$ & $36.1{\scriptstyle\pm1.8}$ & $28.4{\scriptstyle\pm1.0}$ & $109.6{\scriptstyle\pm13.5}$ & $\mathbf{32.0{\scriptstyle\pm3.9}}$ & $\mathbf{7.4{\scriptstyle\pm1.9}}$ & $4.4{\scriptstyle\pm0.7}$ \\
+\midrule
+Pooled QHD$^\dagger$ & $15.2{\scriptstyle\pm1.9}$ & $22.7{\scriptstyle\pm0.9}$ & $42.2{\scriptstyle\pm2.8}$ & $18.3{\scriptstyle\pm0.8}$ & $95.1{\scriptstyle\pm13.9}$ & $122.2{\scriptstyle\pm8.9}$ & $8.3{\scriptstyle\pm1.9}$ & $10.8{\scriptstyle\pm0.6}$ \\
+Pooled DQN$^\dagger$ & $38.3{\scriptstyle\pm10.1}$ & $193.5{\scriptstyle\pm13.3}$ & $73.0{\scriptstyle\pm3.3}$ & $345.2{\scriptstyle\pm2.7}$ & $308.4{\scriptstyle\pm37.7}$ & $289.7{\scriptstyle\pm37.6}$$^{\star}$ & $43.7{\scriptstyle\pm3.0}$ & $242.6{\scriptstyle\pm6.6}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+% table generated by scripts/make_v3_outputs.py (table_main)
+\begin{table*}[t]
+\centering
+\caption{Final training return, mean of the last 100 episodes (5 seeds). Notation as in Tables~\ref{tab:eval_homo} and~\ref{tab:eval_hetero}.}
+\label{tab:main_results}
+\setlength{\tabcolsep}{3.5pt}
+\footnotesize
+\begin{tabular}{l rr rr rr rr}
+\toprule
+ & \multicolumn{2}{c}{CartPole} & \multicolumn{2}{c}{Acrobot} & \multicolumn{2}{c}{LunarLander} & \multicolumn{2}{c}{MountainCar} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & Homo & Hetero & Homo & Hetero & Homo & Hetero & Homo & Hetero \\
+\midrule
+Indep. QHD & $483.3{\scriptstyle\pm27.7}$ & $479.8{\scriptstyle\pm25.1}$ & $-115.1{\scriptstyle\pm20.0}$ & $-100.7{\scriptstyle\pm2.7}$ & $212.7{\scriptstyle\pm13.7}$ & $168.9{\scriptstyle\pm18.6}$ & $-141.9{\scriptstyle\pm2.6}$ & $-151.9{\scriptstyle\pm6.5}$ \\
+Trunc-QHD & {--} & $301.6{\scriptstyle\pm25.9}$ & {--} & $-116.0{\scriptstyle\pm11.3}$ & {--} & $110.2{\scriptstyle\pm30.3}$ & {--} & $-145.0{\scriptstyle\pm7.1}$ \\
+FedAvg-DQN & $121.8{\scriptstyle\pm34.3}$ & {--} & $-86.4{\scriptstyle\pm2.6}$ & {--} & $199.2{\scriptstyle\pm13.4}$ & {--} & $\mathbf{-128.3{\scriptstyle\pm6.1}}$ & {--} \\
+FedProx-DQN & $348.9{\scriptstyle\pm52.8}$ & {--} & $-97.3{\scriptstyle\pm1.3}$ & {--} & $186.3{\scriptstyle\pm13.8}$ & {--} & $-194.0{\scriptstyle\pm2.2}$ & {--} \\
+Distill-KL & $138.4{\scriptstyle\pm31.2}$ & $101.7{\scriptstyle\pm11.9}$ & $-86.3{\scriptstyle\pm1.3}$ & $-88.0{\scriptstyle\pm1.0}$ & $95.2{\scriptstyle\pm52.1}$ & $114.8{\scriptstyle\pm65.0}$ & $-133.6{\scriptstyle\pm3.8}$ & $-151.8{\scriptstyle\pm4.7}$ \\
+Distill-MSE & {--} & $153.4{\scriptstyle\pm35.0}$ & {--} & $-88.2{\scriptstyle\pm0.9}$ & {--} & $25.8{\scriptstyle\pm83.1}$ & {--} & $-150.5{\scriptstyle\pm3.1}$ \\
+FedHPD & $393.7{\scriptstyle\pm26.6}$ & $250.4{\scriptstyle\pm22.2}$ & $-221.0{\scriptstyle\pm83.4}$ & $-261.9{\scriptstyle\pm99.5}$ & $79.0{\scriptstyle\pm7.1}$ & $95.4{\scriptstyle\pm19.9}$ & $-200.0{\scriptstyle\pm0.0}$ & $-200.0{\scriptstyle\pm0.0}$ \\
+FedHQL-DQN & $186.7{\scriptstyle\pm37.1}$ & $144.3{\scriptstyle\pm23.0}$ & $\mathbf{-85.7{\scriptstyle\pm0.8}}$ & $\mathbf{-87.5{\scriptstyle\pm1.3}}$ & $159.1{\scriptstyle\pm25.2}^{\S}$ & $111.0{\scriptstyle\pm23.9}$ & $-138.7{\scriptstyle\pm2.7}$ & $-153.7{\scriptstyle\pm11.0}$ \\
+FedHQL-QHD & $498.4{\scriptstyle\pm2.2}$ & $476.8{\scriptstyle\pm14.9}$ & $-104.7{\scriptstyle\pm11.0}$ & $-98.5{\scriptstyle\pm3.2}$ & $210.1{\scriptstyle\pm4.3}$ & $157.9{\scriptstyle\pm26.6}$ & $-142.1{\scriptstyle\pm4.2}$ & $-143.7{\scriptstyle\pm3.3}$ \\
+FedQHD & $\mathbf{500.0{\scriptstyle\pm0.0}}$ & $\mathbf{500.0{\scriptstyle\pm0.0}}$ & $-91.9{\scriptstyle\pm5.8}$ & $-88.3{\scriptstyle\pm1.3}$ & $\mathbf{214.9{\scriptstyle\pm9.6}}$ & $\mathbf{193.3{\scriptstyle\pm21.6}}$ & $-140.7{\scriptstyle\pm3.3}$ & $\mathbf{-134.2{\scriptstyle\pm17.7}}$ \\
+\midrule
+Pooled QHD$^\dagger$ & $500.0{\scriptstyle\pm0.0}$ & $500.0{\scriptstyle\pm0.0}$ & $-133.6{\scriptstyle\pm43.8}$ & $-92.1{\scriptstyle\pm1.4}$ & $203.9{\scriptstyle\pm5.5}$ & $198.5{\scriptstyle\pm14.5}$ & $-157.5{\scriptstyle\pm8.9}$ & $-121.1{\scriptstyle\pm2.9}$ \\
+Pooled DQN$^\dagger$ & $155.1{\scriptstyle\pm20.6}^{\S}$ & $114.3{\scriptstyle\pm23.7}$ & $-73.6{\scriptstyle\pm0.2}^{\S}$ & $-79.8{\scriptstyle\pm1.0}$ & $185.5{\scriptstyle\pm21.4}^{\S}$ & $34.0{\scriptstyle\pm51.2}^{\S}$ & $-122.7{\scriptstyle\pm4.3}^{\S}$ & $-153.7{\scriptstyle\pm8.4}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+% table generated by scripts/make_v3_outputs.py (table_auc)
+\begin{table*}[t]
+\centering
+\caption{Area under the learning curve, i.e.\ mean training return over the budget (5 seeds). Notation as in Tables~\ref{tab:eval_homo} and~\ref{tab:eval_hetero}.}
+\label{tab:auc_results}
+\setlength{\tabcolsep}{3.5pt}
+\footnotesize
+\begin{tabular}{l rr rr rr rr}
+\toprule
+ & \multicolumn{2}{c}{CartPole} & \multicolumn{2}{c}{Acrobot} & \multicolumn{2}{c}{LunarLander} & \multicolumn{2}{c}{MountainCar} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & Homo & Hetero & Homo & Hetero & Homo & Hetero & Homo & Hetero \\
+\midrule
+Indep. QHD & $370.4{\scriptstyle\pm9.5}$ & $306.9{\scriptstyle\pm15.2}$ & $-111.8{\scriptstyle\pm9.4}$ & $-107.6{\scriptstyle\pm0.8}$ & $148.5{\scriptstyle\pm10.8}$ & $120.6{\scriptstyle\pm9.4}$ & $-152.5{\scriptstyle\pm1.1}$ & $-158.8{\scriptstyle\pm3.8}$ \\
+Trunc-QHD & {--} & $194.8{\scriptstyle\pm13.1}$ & {--} & $-132.1{\scriptstyle\pm9.7}$ & {--} & $27.9{\scriptstyle\pm28.2}$ & {--} & $-157.6{\scriptstyle\pm6.0}$ \\
+FedAvg-DQN & $64.0{\scriptstyle\pm6.4}$ & {--} & $-103.6{\scriptstyle\pm3.0}$ & {--} & $174.0{\scriptstyle\pm1.6}$ & {--} & $-170.2{\scriptstyle\pm5.5}$ & {--} \\
+FedProx-DQN & $200.0{\scriptstyle\pm12.1}$ & {--} & $-127.8{\scriptstyle\pm5.3}$ & {--} & $\mathbf{193.8{\scriptstyle\pm2.9}}$ & {--} & $-195.9{\scriptstyle\pm0.8}$ & {--} \\
+Distill-KL & $119.1{\scriptstyle\pm3.0}$ & $85.5{\scriptstyle\pm13.2}$ & $-100.0{\scriptstyle\pm0.9}$ & $-102.1{\scriptstyle\pm1.1}$ & $78.3{\scriptstyle\pm39.3}$ & $101.2{\scriptstyle\pm32.0}$ & $-173.7{\scriptstyle\pm1.7}$ & $-180.3{\scriptstyle\pm1.5}$ \\
+Distill-MSE & {--} & $113.6{\scriptstyle\pm13.6}$ & {--} & $-102.0{\scriptstyle\pm0.8}$ & {--} & $58.3{\scriptstyle\pm55.7}$ & {--} & $-179.3{\scriptstyle\pm1.1}$ \\
+FedHPD & $207.9{\scriptstyle\pm6.9}$ & $166.9{\scriptstyle\pm17.3}$ & $-258.4{\scriptstyle\pm77.0}$ & $-278.2{\scriptstyle\pm68.2}$ & $-3.7{\scriptstyle\pm9.2}$ & $7.2{\scriptstyle\pm5.2}$ & $-200.0{\scriptstyle\pm0.0}$ & $-200.0{\scriptstyle\pm0.0}$ \\
+FedHQL-DQN & $116.5{\scriptstyle\pm14.9}$ & $110.0{\scriptstyle\pm8.9}$ & $-100.5{\scriptstyle\pm0.6}$ & $-102.0{\scriptstyle\pm1.0}$ & $54.7{\scriptstyle\pm60.3}$ & $112.7{\scriptstyle\pm22.3}$ & $-174.8{\scriptstyle\pm2.3}$ & $-181.0{\scriptstyle\pm4.5}$ \\
+FedHQL-QHD & $376.3{\scriptstyle\pm5.5}$ & $311.0{\scriptstyle\pm10.1}$ & $-107.6{\scriptstyle\pm7.6}$ & $-106.7{\scriptstyle\pm1.3}$ & $145.6{\scriptstyle\pm10.6}$ & $121.5{\scriptstyle\pm20.0}$ & $-153.0{\scriptstyle\pm2.2}$ & $-154.7{\scriptstyle\pm1.1}$ \\
+FedQHD & $\mathbf{385.9{\scriptstyle\pm7.1}}$ & $\mathbf{329.3{\scriptstyle\pm9.4}}$ & $\mathbf{-97.4{\scriptstyle\pm3.1}}$ & $\mathbf{-97.7{\scriptstyle\pm1.1}}$ & $156.3{\scriptstyle\pm11.4}$ & $\mathbf{146.6{\scriptstyle\pm8.5}}$ & $\mathbf{-150.1{\scriptstyle\pm1.1}}$ & $\mathbf{-149.2{\scriptstyle\pm5.9}}$ \\
+\midrule
+Pooled QHD$^\dagger$ & $423.9{\scriptstyle\pm2.8}$ & $352.5{\scriptstyle\pm3.8}$ & $-133.9{\scriptstyle\pm33.8}$ & $-97.6{\scriptstyle\pm0.9}$ & $177.1{\scriptstyle\pm12.4}$ & $168.8{\scriptstyle\pm16.5}$ & $-184.9{\scriptstyle\pm6.5}$ & $-144.0{\scriptstyle\pm2.1}$ \\
+Pooled DQN$^\dagger$ & $105.7{\scriptstyle\pm11.3}$ & $133.6{\scriptstyle\pm9.2}$ & $-81.3{\scriptstyle\pm0.9}$ & $-86.5{\scriptstyle\pm0.4}$ & $-197.7{\scriptstyle\pm134.1}$ & $-329.6{\scriptstyle\pm62.0}$ & $-150.6{\scriptstyle\pm9.3}$ & $-156.8{\scriptstyle\pm4.3}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+% table generated by scripts/make_v3_outputs.py (table_thr)
+\begin{table*}[t]
+\centering
+\caption{Episodes until the 100-episode moving average of the training return first reaches 475 / $-100$ / 200 / $-110$: median over the seeds that reach it (with how many of 5 do); n.r.: not reached; --: not applicable.}
+\label{tab:threshold_results}
+\setlength{\tabcolsep}{3.5pt}
+\footnotesize
+\begin{tabular}{l rr rr rr rr}
+\toprule
+ & \multicolumn{2}{c}{CartPole} & \multicolumn{2}{c}{Acrobot} & \multicolumn{2}{c}{LunarLander} & \multicolumn{2}{c}{MountainCar} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & Homo & Hetero & Homo & Hetero & Homo & Hetero & Homo & Hetero \\
+\midrule
+Indep. QHD & 338 (5/5) & 472 (4/5) & 231 (2/5) & 263 (5/5) & 705 (5/5) & 1328 (2/5) & n.r. (0/5) & n.r. (0/5) \\
+Trunc-QHD & {--} & n.r. (0/5) & {--} & n.r. (0/5) & {--} & n.r. (0/5) & {--} & n.r. (0/5) \\
+FedAvg-DQN & n.r. (0/5) & {--} & 295 (5/5) & {--} & 344 (5/5) & {--} & n.r. (0/5) & {--} \\
+FedProx-DQN & n.r. (0/5) & {--} & 700 (5/5) & {--} & 225 (5/5) & {--} & n.r. (0/5) & {--} \\
+Distill-KL & n.r. (0/5) & n.r. (0/5) & 213 (5/5) & 239 (5/5) & n.r. (0/5) & 652 (1/5) & n.r. (0/5) & n.r. (0/5) \\
+Distill-MSE & {--} & n.r. (0/5) & {--} & 231 (5/5) & {--} & n.r. (0/5) & {--} & n.r. (0/5) \\
+FedHPD & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) \\
+FedHQL-DQN & n.r. (0/5) & n.r. (0/5) & 211 (5/5) & 261 (5/5) & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) \\
+FedHQL-QHD & 306 (5/5) & 445 (4/5) & 203 (4/5) & 234 (5/5) & 649 (5/5) & 719 (1/5) & n.r. (0/5) & n.r. (0/5) \\
+FedQHD & 304 (5/5) & 394 (5/5) & 139 (5/5) & 147 (5/5) & 480 (5/5) & 729 (4/5) & n.r. (0/5) & n.r. (0/5) \\
+Pooled QHD$^\dagger$ & 225 (5/5) & 337 (5/5) & 158 (4/5) & 145 (5/5) & 357 (5/5) & 408 (5/5) & n.r. (0/5) & n.r. (0/5) \\
+Pooled DQN$^\dagger$ & n.r. (0/5) & n.r. (0/5) & 105 (5/5) & 106 (5/5) & 462 (1/5) & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+Figure~\ref{fig:learning_curve} shows the mean training-return curves over the evaluation seeds. Table~\ref{tab:main_results} summarizes only the end of training, so we also report the area under the learning curve (Table~\ref{tab:auc_results}) and the number of episodes needed to first reach the solved threshold (Table~\ref{tab:threshold_results}; 475 for CartPole, $-100$ for Acrobot, 200 for LunarLander and $-110$ for MountainCar; runs that never reach it are reported as such). These measures favour FedQHD more clearly than the final return, consistent with federation mainly speeding up learning. FedQHD has the largest area under the learning curve among the non-reference methods in 7 of the 8 settings; the exception is LunarLander with a shared encoder, where FedProx-DQN and FedAvg-DQN are higher (193.8 and 174.0 vs.\ 156.3). FedQHD reaches the solved threshold in every run in 5 settings and in 4 of 5 runs on LunarLander with heterogeneous encoders, where no other non-reference method reaches it in more than two; no non-reference method reaches it on MountainCar. In those 5 settings it needs fewer episodes than every other non-reference method that reaches the threshold in every run, again except LunarLander with a shared encoder (480 vs.\ 225 for FedProx-DQN and 344 for FedAvg-DQN). Examples are 139 vs.\ 213 episodes (Distill-KL) on Acrobot with a shared encoder and 147 vs.\ 231 (Distill-MSE) with heterogeneous encoders. The pooled-data references are faster in several settings (e.g.\ Pooled QHD$^\dagger$: 225 vs.\ 304 episodes on CartPole with a shared encoder).
+
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/curves_homo.pdf}\\[2pt]
+    \includegraphics[width=\textwidth]{figures/curves_hetero.pdf}
+    \caption{
+    Training-return learning curves (mean over the evaluation seeds, shaded: $\pm$ one standard deviation, 20-episode smoothing) under homogeneous (top) and heterogeneous (bottom) encoders. Colours follow the method; dashed and dotted gray lines are the pooled-data references$^\dagger$.}
+    \label{fig:learning_curve}
+\end{figure*}
+
+\section{Ablation of the Aggregation Step}
+\label{app:ablation_agg}
+% NUMBERS: v3_5seed_lam1e-2 (seeds 42--46; CP/LL Q2 warm-start lambda=1e-2), cartpole-lunarlander-warmstart-2b36cb/results/revision/v3_5seed_lam1e-2/tables.md
+Table~\ref{tab:ablation_agg} varies one part of FedQHD's aggregation at a time, with the encoders, anchors and tuned agent parameters of the main experiments. With a shared encoder, FedQHD ($K{=}1$) averages the readouts after every episode instead of every $K$ episodes; its learning rate and $\epsilon$-decay were re-tuned (Appendix~\ref{app:exp}). It is within noise of FedQHD on CartPole, Acrobot and MountainCar and clearly worse on LunarLander (151.7 vs.\ 220.2), so more frequent communication does not help. With heterogeneous encoders, FedQHD-GD fits the same anchor teacher by 10 gradient steps per round instead of the closed-form ridge solve. It ties with FedQHD on CartPole, where both reach the maximum return, and is below it in the other three environments (e.g.\ 123.5 vs.\ 195.0 on LunarLander), so the exact compile contributes to FedQHD's return.
+
+% table generated by scripts/make_v3_outputs.py (table_ablation_agg)
+\begin{table*}[t]
+\centering
+\caption{Ablation of the aggregation step: greedy return of the final policies. Mean $\pm$ std over 5 seeds; \textbf{bold}: best non-reference method; $^\dagger$: pooled-data reference; --: not applicable.}
+\label{tab:ablation_agg}
+\setlength{\tabcolsep}{3pt}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l rr rr rr rr}
+\toprule
+ & \multicolumn{2}{c}{CartPole} & \multicolumn{2}{c}{Acrobot} & \multicolumn{2}{c}{LunarLander} & \multicolumn{2}{c}{MountainCar} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & Homo & Hetero & Homo & Hetero & Homo & Hetero & Homo & Hetero \\
+\midrule
+FedQHD & $\mathbf{500.0{\scriptstyle\pm0.0}}$ & $\mathbf{500.0{\scriptstyle\pm0.0}}$ & $-89.6{\scriptstyle\pm5.9}$ & $\mathbf{-86.2{\scriptstyle\pm3.9}}$ & $\mathbf{220.2{\scriptstyle\pm7.5}}$ & $\mathbf{195.0{\scriptstyle\pm27.9}}$ & $-149.4{\scriptstyle\pm3.7}$ & $\mathbf{-131.9{\scriptstyle\pm14.9}}$ \\
+FedQHD ($K{=}1$) & $\mathbf{500.0{\scriptstyle\pm0.0}}$ & {--} & $\mathbf{-86.7{\scriptstyle\pm5.0}}$ & {--} & $151.7{\scriptstyle\pm35.1}$ & {--} & $\mathbf{-147.2{\scriptstyle\pm22.4}}$ & {--} \\
+FedQHD-GD & {--} & $\mathbf{500.0{\scriptstyle\pm0.0}}$ & {--} & $-95.3{\scriptstyle\pm3.1}$ & {--} & $123.5{\scriptstyle\pm31.9}$ & {--} & $-148.4{\scriptstyle\pm3.7}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
+
+% NUMBERS: main_v3_lam1e-2 (seeds 42--46) and 848afe tune_compile (seeds 0--2), from the warm-start session
+\section{Warm-Start Compile}
+\label{app:warmstart}
+
+On CartPole and LunarLander with heterogeneous encoders, the main experiments use a warm-start variant of the compile step in Algorithm~\ref{alg:fedqhd_heterogeneous}. This section states the variant, shows that Theorem~\ref{thm:fed_gap_main} carries over to it with one change, and reports its effect.
+
+\paragraph{Definition.} The standard compile solves $\min_W\|X_iW-Q^{\mathrm{glob}}_{\mathrm{ref}}\|_F^2+\lambda\|W\|_F^2$ and overwrites the local readout. The warm-start compile replaces the ridge penalty $\lambda\|W\|_F^2$ with $\lambda\|W-W_i^{\mathrm{loc}}\|_F^2$, where $W_i^{\mathrm{loc}}$ is client $i$'s readout at the end of its local phase:
+\begin{equation}
+\begin{split}
+W_i^{+}
+&=\arg\min_W\|X_iW-Q^{\mathrm{glob}}_{\mathrm{ref}}\|_F^2+\lambda\|W-W_i^{\mathrm{loc}}\|_F^2\\
+&=W_i^{\mathrm{loc}}+\mathcal R_i\bigl(Q^{\mathrm{glob}}_{\mathrm{ref}}-Q_i^{\mathrm{ref}}\bigr),
+\end{split}
+\label{eq:warmstart}
+\end{equation}
+with $\mathcal R_i(Y)=(X_i^{\mathrm H}X_i+\lambda I)^{-1}X_i^{\mathrm H}Y$ as in Appendix~\ref{app:proof_termB} and $Q_i^{\mathrm{ref}}=X_iW_i^{\mathrm{loc}}$ the predictions client $i$ already uploads. The client therefore fits only the disagreement between the teacher and its own anchor predictions and adds the result to its readout. The update is still a single closed-form solve. It uses the same factorization of $X_i^{\mathrm H}X_i+\lambda I$ (or $G_i+\lambda I$) as the standard compile and needs no extra communication, because $Q_i^{\mathrm{ref}}$ is computed in Step~1 of every round anyway. The standard compile is the special case $W_i^{\mathrm{loc}}=0$.
+
+\paragraph{What the warm start changes.} Using $I-\mathcal R_iX_i=\lambda(X_i^{\mathrm H}X_i+\lambda I)^{-1}$,
+\[
+W_i^{+}=\mathcal R_i(Q^{\mathrm{glob}}_{\mathrm{ref}})+\lambda(X_i^{\mathrm H}X_i+\lambda I)^{-1}W_i^{\mathrm{loc}}.
+\]
+The first term is the standard compile. The second term keeps part of the local readout: in the right singular direction of $X_i$ with squared singular value $\sigma^2$ it keeps the fraction $\lambda/(\sigma^2+\lambda)$, and on $\ker(X_i)$ it keeps all of it. Directions the anchors determine well ($\sigma^2\gg\lambda$) follow the teacher, as in the standard compile. Directions the anchors do not see keep what the client learned from its own transitions instead of being reset to zero. By Theorem~\ref{thm:invisibility}, the component of $W_i^{\mathrm{loc}}$ in $\ker(X_i)$ does not change any anchor prediction, so the warm start leaves the fit to the teacher on the anchors unaffected in the limit $\lambda\to0$. In that limit,
+\[
+\begin{split}
+W_i^{+}&\;\to\;X_i^{\dagger}Q^{\mathrm{glob}}_{\mathrm{ref}}+(I-P_{\mathrm{row}})W_i^{\mathrm{loc}}\\
+&=\arg\min_W\bigl\{\|W-W_i^{\mathrm{loc}}\|_F:\ W\in\arg\min_{W'}\|X_iW'-Q^{\mathrm{glob}}_{\mathrm{ref}}\|_F\bigr\},
+\end{split}
+\]
+the least-squares fit of the teacher that moves the local readout the least. When $X_i$ has full column rank, $P_{\mathrm{row}}=I$ and the two compiles coincide, so Corollary~\ref{col:phase_transition} applies to the warm start unchanged.
+
+\begin{proposition}[Federation gap of the warm-start compile]
+\label{prop:warmstart}
+Under the assumptions of Theorem~\ref{thm:fed_gap_main}, let $W_i^{+}$ be given by \eqref{eq:warmstart} and $\Delta_i^{+}(s,a)=\hat Q_i(s,a)-Q_i(s,a;W_i^{+})$. Then
+\[
+|\Delta_i^{+}(s,a)|
+\le
+\frac{\sqrt m}{\sqrt{\gamma_i+\lambda}}
+\bigl(\bar h_i+\bar\varepsilon^{\mathrm{est}}\bigr)
++
+\left(\frac{\lambda}{\gamma_i+\lambda}+\rho_i(s)\right)\|\hat W_i-W_i^{\mathrm{loc}}\|_F .
+\]
+\end{proposition}
+
+\begin{proof}
+Write $\hat Q_i^{\mathrm{ref}}=X_i\hat W_i$. Since $\mathcal R_i$ is linear and $I-\mathcal R_iX_i=\lambda(X_i^{\mathrm H}X_i+\lambda I)^{-1}$,
+\[
+W_i^{+}-\hat W_i
+=\bigl[\mathcal R_i(Q^{\mathrm{glob}}_{\mathrm{ref}})-\mathcal R_i(\hat Q_i^{\mathrm{ref}})\bigr]
+-\lambda(X_i^{\mathrm H}X_i+\lambda I)^{-1}\bigl(\hat W_i-W_i^{\mathrm{loc}}\bigr).
+\]
+The bracket is the difference bounded by $B_2+B_3$ in Appendix~\ref{app:proof_termB}, which does not involve $W_i^{\mathrm{loc}}$. The second term has the form bounded in Step~1 of that proof, with $\hat W_i$ replaced by $\hat W_i-W_i^{\mathrm{loc}}$. Repeating Steps~1--4 gives the claim.
+\end{proof}
+
+Terms (I), (II) and (IV) of Theorem~\ref{thm:fed_gap_main} are unchanged. Ridge shrinkage (III) and anchor coverage (V) now scale with the distance from the local readout to the client oracle, $\|\hat W_i-W_i^{\mathrm{loc}}\|_F$, instead of the norm of the oracle, $\|\hat W_i\|_F$. The warm-start bound is therefore tighter whenever local training has moved the readout closer to the oracle than the zero initialization, which is the expected situation after the first rounds. This matters in our runs: the anchor matrices are numerically rank-deficient (Appendix~\ref{app:exp}), so $\rho_i(s)$ is positive on part of the visited states, and the standard compile pays $\rho_i(s)\|\hat W_i\|_F$ there at every round.
+
+\paragraph{Choice of $\lambda$.} The bound favours a small $\lambda$ for Term~(III), and the warm start removes the main cost of a small $\lambda$ in the rank-deficient regime, namely the loss of the local readout outside the anchor span. We therefore use $\lambda=10^{-2}$ on CartPole and LunarLander in the main tables. On the tuning seeds, $\lambda=1$ gave a slightly higher LunarLander return (186.3 vs.\ 170.1). On the evaluation seeds the two values give 193.3 vs.\ 192.6 in training return and 195.0 vs.\ 205.5 in greedy return, both within one standard deviation (Table~\ref{tab:warmstart_lambda}). At $\lambda=10^{-2}$, 27--40 directions per client have $\sigma^2>\lambda$ on CartPole and 81--135 on LunarLander (means over seeds 42--46), compared with 12--16 and 29--45 at $\lambda=1$, so the compile follows the teacher in two to three times as many directions.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Compile mode and ridge parameter for FedQHD (heterogeneous). Tuning seeds 0--2, 600 episodes: final training return. Evaluation seeds 42--46 at the main budget: greedy return (mean $\pm$ std).}
+\label{tab:warmstart_lambda}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{CartPole} & \multicolumn{2}{c}{LunarLander}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$\lambda$ & overwrite & warm-start & overwrite & warm-start\\
+\midrule
+\multicolumn{5}{l}{\emph{Tuning seeds 0--2}}\\
+$10^{-4}$ & 500.0 & 500.0 & 133.1 & 159.8\\
+$10^{-2}$ & 500.0 & 500.0 & 106.8 & 170.1\\
+$1$       & 273.5 & 500.0 & $-24.5$ & 186.3\\
+$10$      & 140.5 & 486.3 & $-58.5$ & 152.4\\
+\midrule
+\multicolumn{5}{l}{\emph{Evaluation seeds 42--46}}\\
+$10^{-2}$ & -- & $500.0\pm0.0$ & -- & $195.0\pm27.9$\\
+$1$       & -- & $500.0\pm0.0$ & -- & $205.5\pm21.7$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The warm start is above the standard compile at every $\lambda$ on LunarLander, and on CartPole it stays at the maximum return for $\lambda\le1$ while the standard compile drops. The standard compile degrades with $\lambda$ because it shrinks the whole readout toward zero, while the warm start shrinks only the correction. On Acrobot and MountainCar the standard compile was selected (Table~\ref{tab:hparams}); there the best warm-start setting is about 4--5 below the best standard compile on the tuning seeds ($-95.1$ vs.\ $-90.5$ on Acrobot, $-135.5$ vs.\ $-131.3$ on MountainCar).
+
+\section{Effect of Anchor Set Size $m$}
+\label{app:ablation_m}
+We fix $D=512$ and vary the anchor size $m$ from $51$ to $2048$ on CartPole. Theorem~\ref{thm:fed_gap_main} predicts a regime change around $m=D$: when $m<D$, the anchor-coverage term is generally nonzero and the amplification depends on the smallest positive Gram eigenvalue. Once $m\geq D$ and $X_i$ has full column rank, the coverage term vanishes; with negligible estimation and ridge terms, the remaining error is governed by the heterogeneity floor $\mathcal{O}(D^{-1/2})$. As in Figure~\ref{fig:ablation1}, the Q-error panel compiles $Q^\star$ directly into the client features on the anchors and reports $\mathcal{E}_i$ on held-out states, so there is no cross-client heterogeneity and the floor is the representation error of the RFF features.
+
+Figure~\ref{fig:ablation2} shows the transition in the compiled error: it drops steeply in the under-determined regime (from about 5800 at $m/D=0.1$ to 35 at $m/D=1$) and then levels off near the representation floor (18.5 at $m/D=2$, 14.6 at $m/D=4$). The control performance is much less sensitive to $m$ and is not monotone. Except at $m/D=0.1$, where the greedy policy value is 353, the greedy policy already reaches the maximum value 500 at $m/D=0.2$ and $0.5$, drops to 428 at $m/D=1$, where the anchor Gram matrix is nearly square and worst conditioned, and returns to 500 for $m/D\ge2$. The training returns over the last 100 episodes are similar (about 415--470) for all $m/D\ge0.2$. This is consistent with Remark~\ref{rem:m_scaling}: greedy policies only require the correct ordering of action values on visited states, which can be preserved on well-covered states even when $m<D$.
+
+Together with the ablation on dimension, this supports $m\geq D$ as a safe sufficient design rule for the compilation error, while showing that it is not necessary for good control performance: the encoder dimension sets the representation floor ($D^{-1/2}$ scaling), while the anchor count controls conditioning and coverage as predicted by Theorem~\ref{thm:fed_gap_main}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/ablation2_vary_m.pdf}
+  \caption{Ablation over the anchor count $m$ on CartPole ($D=512$): (a) training curves; (b) compilation error $\mathcal{E}_i$ vs.\ $m/D$ (shaded: $m<D$); (c) policy value gap.}
+  \label{fig:ablation2}
+\end{figure}
+
+\paragraph{Anchor source.}
+% NUMBERS: anchor ablation (seeds 42--46), results/revision/summary_anchor_ablation.md; CP/LL rows at lambda=1e-2 from 2b36cb results/revision/v3_5seed_lam1e-2/anchor_ablation_cp_ll.md
+Table~\ref{tab:anchor_ablation} replaces the rollout anchors of the main experiments with states drawn uniformly from the normalized state box, or with a 50/50 mix. Rollout anchors are best or tied in three of four environments (CartPole, Acrobot and MountainCar). On LunarLander the three anchor sets are within noise in greedy return (195.0 rollout, 183.0 uniform, 205.2 mix), but uniform and mixed anchors reach the solved threshold earlier and on all five seeds (637 and 640 vs.\ 729 episodes; rollout 4/5). This is consistent with the anchor-coverage term~(V) of Theorem~\ref{thm:fed_gap_main}: LunarLander is the environment where visited states lie furthest outside the span of the rollout anchors (maximum relative coverage residual 0.58, Appendix~\ref{app:exp}), and broader anchors reduce this residual. Uniform anchors require known state bounds but no simulator access, which also eases the concern that anchors must be available.
+
+% table generated by scripts/make_v3_outputs.py (table_anchor_ablation)
+\begin{table*}[t]
+\centering
+\caption{Anchor source for FedQHD with heterogeneous encoders ($m=10{,}000$; other settings as in the main experiments). Rollout: random-action rollouts (main results); Uniform: uniform over the normalized state box; Mix: half of each. Greedy return (mean $\pm$ std over 5 seeds; \textbf{bold}: best) and median episodes to the solved threshold over the seeds that reach it (Ep.; --: not reached).}
+\label{tab:anchor_ablation}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{l rr rr rr rr}
+\toprule
+ & \multicolumn{2}{c}{CartPole} & \multicolumn{2}{c}{Acrobot} & \multicolumn{2}{c}{LunarLander} & \multicolumn{2}{c}{MountainCar} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Anchors & Greedy & Ep. & Greedy & Ep. & Greedy & Ep. & Greedy & Ep. \\
+\midrule
+Rollout (main) & $\mathbf{500.0{\scriptstyle\pm0.0}}$ & 394 & $\mathbf{-86.2{\scriptstyle\pm3.9}}$ & 147 & $195.0{\scriptstyle\pm27.9}$ & 729 & $\mathbf{-131.9{\scriptstyle\pm14.9}}$ & -- \\
+Uniform & $\mathbf{500.0{\scriptstyle\pm0.0}}$ & 371 & $-94.6{\scriptstyle\pm5.9}$ & 174 & $183.0{\scriptstyle\pm77.6}$ & 637 & $-144.6{\scriptstyle\pm7.4}$ & -- \\
+Mix (50/50) & $\mathbf{500.0{\scriptstyle\pm0.0}}$ & 389 & $-93.7{\scriptstyle\pm6.3}$ & 173 & $\mathbf{205.2{\scriptstyle\pm39.9}}$ & 640 & $-137.4{\scriptstyle\pm3.7}$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+\section{Scalability Analysis}
+\label{subsec:scalability}
+On all four environments, we study how FedQHD scales with the number of clients under a \emph{fixed total interaction budget}, so that gains from federation are not confounded with gains from more data. The total budget of client-episodes is split evenly over $N\in\{1,2,5,10\}$ clients. It is $5E$ on Acrobot and MountainCar, where $E$ is the environment's main-table budget, so that $N=5$ reproduces the main-table setting. On CartPole and LunarLander it is $10E$, so that each of the $N=10$ clients still receives $E$ episodes. At $5E$ the $N=10$ clients receive only $E/2$ episodes, which is too few for their tuned $\epsilon$-decay schedule. We compare Independent QHD, homogeneous FedQHD and heterogeneous FedQHD, with all other settings as in the main experiments, and report the greedy return of the final policies over the 5 evaluation seeds. For homogeneous FedQHD and Independent QHD, $N=1$ is the same single agent. For heterogeneous FedQHD, $N=1$ is a single client with the $D=500$ encoder.
+
+% NUMBERS: greedy return; budget_v3 (5E; Acrobot, MountainCar) and budget_v3b (10E; CartPole, LunarLander), seeds 42--46, 848afe results/revision/.
+% budget_v3b CartPole/LunarLander hetero currently warm-start lambda=1; to be replaced by the lambda=1e-2 rerun.
+With a shared encoder, FedQHD matches or exceeds Independent QHD at every $N>1$ in all four environments. The gap grows with $N$ where independent learners suffer from the smaller per-client budget. On LunarLander, Independent QHD falls from 211.6 ($N=1$) to 178.4 ($N=10$), while FedQHD holds its return (206.3 at $N=10$). On Acrobot and MountainCar both methods improve with $N$, so under these exploration schedules several shorter runs explore better than one long run. Federation adds to this gain: at $N=10$ FedQHD reaches $-85.4$ vs.\ $-112.6$ on Acrobot and $-129.6$ vs.\ $-143.6$ on MountainCar. On CartPole all methods are at or near the maximum return. At a fixed number of environment interactions, splitting them over federated clients is therefore never worse than giving them to one agent or to independent agents.
+
+With heterogeneous encoders, FedQHD stays at the maximum return on CartPole for every $N$, and on MountainCar it is the best of the three methods at every $N$ (from $-146.7$ to $-121.9$). On Acrobot it is close to the homogeneous runs for $N\ge2$. On LunarLander, however, its return decreases with $N$ (from 235.6 to 188.9), and at $N=10$ it is below homogeneous FedQHD (206.3) but still above Independent QHD (178.4). With more clients and a fixed total budget, the anchor teacher averages more client predictors, each trained on less data. This increases the client estimation term~(IV) of Theorem~\ref{thm:fed_gap_main}, and with more distinct encoders it can also increase the heterogeneity term~(I). We therefore regard heterogeneous federation of many clients with small budgets as a limitation of the compile.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/scalability_bar_combined.pdf}
+    \caption{Greedy return of the final policies vs.\ number of clients $N$ under a fixed total budget of $10E$ (CartPole, LunarLander) or $5E$ (Acrobot, MountainCar) client-episodes, split evenly over the clients; mean $\pm$ std over 5 seeds. Dashed line: solved threshold. Heterogeneous $N=1$: a single client with $D=500$.}
+    \label{fig:scalability}
+\end{figure*}
+
+Taken together, these results support the reading of Section~\ref{sec:results}. Federation with FedQHD mainly accelerates learning (the area under the learning curve and the episodes to threshold favour FedQHD in most settings), the closed-form compile is what makes heterogeneous federation competitive among methods that share the QHD agents, and at a fixed total interaction budget federation with a shared encoder is never worse than independent learning. The main limitations are the gap to learned-feature DQN baselines on Acrobot and on two shared-encoder tasks, and the decline of the heterogeneous compile on LunarLander when the budget is split over many clients.
+
+\section{Proof of Theorem~\ref{thm:invisibility}}
+\label{app:proof_invisibility}
+\begin{proof}
+For $\lambda>0$, the Woodbury identity applied to
+\[
+W^{\mathrm{glob}}_i = \left(X_i^\mathrm{H} X_i + \lambda I_{D_i}\right)^{-1} X_i^\mathrm{H} Q^{\mathrm{glob}}_{\mathrm{ref}},
+\]
+the compiled Q-function evaluates as:
+\begin{equation}
+    Q_i(s,a;\,W^{\mathrm{glob}}_i)
+    = \mathbf{k}_i(s)^{\mathrm H}
+       (G_i+\lambda I_m)^{-1}
+       Q^{\mathrm{glob}}_{\mathrm{ref},a}.
+\end{equation}
+Decompose the teacher:
+$Q^{\mathrm{glob}}_{\mathrm{ref},a}
+= P_i\,Q^{\mathrm{glob}}_{\mathrm{ref},a} + R_{i,0,a}$,
+where
+$P_i\,Q^{\mathrm{glob}}_{\mathrm{ref},a} \in \mathrm{col}(X_i)$
+and $R_{i,0,a} \in \mathrm{col}(X_i)^{\perp} = \ker(G_i)$.
+Since $(G_i + \lambda I_m)^{-1}$ preserves the eigenspaces of $G_i$,
+the vector $(G_i+\lambda I_m)^{-1}R_{i,0,a}=\lambda^{-1}R_{i,0,a}$ remains in $\ker(G_i)$,
+which is orthogonal to
+$\mathbf{k}_i(s) \in \mathrm{col}(X_i)$.
+Hence $\mathbf{k}_i(s)^{\mathrm H}(G_i + \lambda I)^{-1} R_{i,0,a} = 0$.
+For $\lambda=0$, the minimum-norm solution uses $G_i^\dagger$, and the same conclusion follows from $G_i^\dagger R_{i,0,a}=0$.
+\end{proof}
+
+\section{Proof of Lemma~\ref{lem:term_A}: Encoder Heterogeneity Bias}
+\label{app:proof_termA}
+
+We bound the deviation between a client oracle
+$\hat Q_i$ and the federation average
+$\bar Q = \sum_j \pi_j \hat Q_j$.
+
+\begin{proof}
+
+Recall $\hat Q_k(\cdot,a)=\Pi_kQ^*(\cdot,a)$. Fix an action $a$ and suppress it from the notation.
+
+First, the triangle inequality through $Q^*$ gives
+\begin{equation}
+\|\hat Q_i-\hat Q_j\|_{\mathcal H}
+\le \|(I-\Pi_i)Q^*\|_{\mathcal H}
++\|(I-\Pi_j)Q^*\|_{\mathcal H}
+\le \varepsilon_i^{\mathrm{rep}}+\varepsilon_j^{\mathrm{rep}}.
+\label{eq:triangle_main}
+\end{equation}
+Second, since $\hat Q_i-\hat Q_j=(\Pi_i-\Pi_j)Q^*$,
+\[
+\|\hat Q_i-\hat Q_j\|_{\mathcal H}
+\le \|\Pi_i-\Pi_j\|_{\mathcal H\to\mathcal H}\|Q^*\|_{\mathcal H}
+\le B\sin\theta_{ij}.
+\]
+Combining the two routes,
+\begin{equation}
+\|\hat Q_i-\hat Q_j\|_{\mathcal H}
+\le h_{ij}
+=\min\{B\sin\theta_{ij},\varepsilon_i^{\mathrm{rep}}+\varepsilon_j^{\mathrm{rep}}\}.
+\label{eq:pairwise_clean}
+\end{equation}
+Moreover,
+\[
+\hat Q_i-\bar Q
+=\sum_{j\ne i}\pi_j(\hat Q_i-\hat Q_j),
+\]
+so the triangle inequality yields
+\begin{equation}
+\|\hat Q_i-\bar Q\|_{\mathcal H}
+\le\sum_{j\ne i}\pi_jh_{ij}
+=\bar h_i.
+\label{eq:termA_H_final}
+\end{equation}
+Finally, the reproducing property and $\kappa(s,s)\le1$ imply
+\[
+|\hat Q_i(s,a)-\bar Q(s,a)|
+\le\|\hat Q_i-\bar Q\|_{\mathcal H}
+\le\bar h_i,
+\]
+as claimed.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:fed_gap_main}}
+\label{app:proof_termB}
+Let
+\[
+P_i\defeq X_iX_i^\dagger,\qquad
+P_{\mathrm{row}}\defeq X_i^\dagger X_i,\qquad
+\mathcal R_i(Y)\defeq(X_i^{\mathrm H}X_i+\lambda I)^{-1}X_i^{\mathrm H}Y.
+\]
+Algorithm~\ref{alg:fedqhd_heterogeneous} compiles
+$Q_{\mathrm{ref}}^{\mathrm{glob}}=\sum_j\pi_jQ_j^{\mathrm{ref}}$ from the learned client predictors. Introduce the oracle-mean labels
+$\bar Q^{\mathrm{ref}}\defeq\sum_j\pi_j\hat Q_j^{\mathrm{ref}}$ and the intermediate weights
+\[
+\hat W_i^{\mathrm{ridge}}\defeq\mathcal R_i(\hat Q_i^{\mathrm{ref}}),
+\quad
+\bar W_i^{\mathrm{ridge}}\defeq\mathcal R_i(\bar Q^{\mathrm{ref}}),
+\quad
+W_i^{\mathrm{glob}}=\mathcal R_i(Q_{\mathrm{ref}}^{\mathrm{glob}}).
+\]
+A direct triangle inequality gives
+\begin{equation}
+\begin{split}
+|\Delta_i(s,a)|
+\le{}&
+\underbrace{|\hat Q_i(s,a)-Q_i(s,a;\hat W_i^{\mathrm{ridge}})|}_{B_1}\\
+&+
+\underbrace{|Q_i(s,a;\hat W_i^{\mathrm{ridge}})-Q_i(s,a;\bar W_i^{\mathrm{ridge}})|}_{B_2}\\
+&+
+\underbrace{|Q_i(s,a;\bar W_i^{\mathrm{ridge}})-Q_i(s,a;W_i^{\mathrm{glob}})|}_{B_3}.
+\end{split}
+\label{eq:master_decomp}
+\end{equation}
+Thus heterogeneity enters only through the oracle-label change in $B_2$; there is no additional pointwise copy of Lemma~\ref{lem:term_A}.
+
+\subsection*{Step 1: Bound $B_1$ (ridge shrinkage and anchor coverage)}
+Since
+\[
+I-(X_i^{\mathrm H}X_i+\lambda I)^{-1}X_i^{\mathrm H}X_i
+=\lambda(X_i^{\mathrm H}X_i+\lambda I)^{-1},
+\]
+decompose $\hat W_{i,a}=P_{\mathrm{row}}\hat W_{i,a}+(I-P_{\mathrm{row}})\hat W_{i,a}$. On $\mathrm{row}(X_i)$, the operator norm of
+$\lambda(X_i^{\mathrm H}X_i+\lambda I)^{-1}$ is at most
+$\lambda/(\gamma_i+\lambda)$; on $\ker(X_i)$ it is one. Therefore
+\[
+B_1
+\le
+\left(\frac{\lambda}{\gamma_i+\lambda}+\rho_i(s)\right)\|\hat W_i\|_F,
+\qquad
+\rho_i(s)=\|(I-P_{\mathrm{row}})\Phi_i(s)\|_2.
+\]
+Moreover,
+\[
+\|P_{\mathrm{row}}\Phi_i(s)\|_2^2
+=\mathbf k_i(s)^{\mathrm H}G_i^\dagger\mathbf k_i(s),
+\]
+which gives the expression for $\rho_i(s)$ in Theorem~\ref{thm:fed_gap_main}. This term vanishes when $X_i$ has full column rank.
+
+\subsection*{Step 2: Sensitivity to anchor labels}
+For label matrices $Y,Y'$ and $v_a=Y_a-Y'_a$, linearity of ridge and the representer identity give
+\[
+|Q_i(s,a;\mathcal R_i(Y))-Q_i(s,a;\mathcal R_i(Y'))|
+\le
+\left|\mathbf k_i(s)^{\mathrm H}(G_i+\lambda I)^{-1}P_iv_a\right|.
+\]
+The component orthogonal to $\mathrm{col}(X_i)$ drops out. By Cauchy--Schwarz,
+\[
+\left|\mathbf k_i(s)^{\mathrm H}(G_i+\lambda I)^{-1}P_iv_a\right|
+\le
+\sqrt{\mathbf k_i(s)^{\mathrm H}G_i^\dagger\mathbf k_i(s)}
+\sqrt{(P_iv_a)^{\mathrm H}G_i(G_i+\lambda I)^{-2}(P_iv_a)}.
+\]
+The first factor is at most one by Assumption~\ref{assum:common_rkhs}(iii). On $\mathrm{col}(X_i)$, every positive eigenvalue $t$ of $G_i$ satisfies
+$t/(t+\lambda)^2\le1/(\gamma_i+\lambda)$. Hence
+\begin{equation}
+|Q_i(s,a;\mathcal R_i(Y))-Q_i(s,a;\mathcal R_i(Y'))|
+\le\frac{\|P_iv_a\|_2}{\sqrt{\gamma_i+\lambda}}.
+\label{eq:ridge_sensitivity}
+\end{equation}
+
+\subsection*{Step 3: Bound $B_2$ (oracle-teacher mismatch)}
+Apply \eqref{eq:ridge_sensitivity} with
+$v_a=\bar Q_a^{\mathrm{ref}}-\hat Q_{i,a}^{\mathrm{ref}}$. Lemma~\ref{lem:term_A} and the reproducing property yield
+\[
+\|v_a\|_2
+\le\sum_{j\ne i}\pi_j
+\|\hat Q_{j,a}^{\mathrm{ref}}-\hat Q_{i,a}^{\mathrm{ref}}\|_2
+\le\sqrt m\sum_{j\ne i}\pi_jh_{ij}
+=\sqrt m\,\bar h_i.
+\]
+Therefore
+\[
+B_2\le\frac{\sqrt m}{\sqrt{\gamma_i+\lambda}}\,\bar h_i.
+\]
+
+\subsection*{Step 4: Bound $B_3$ (client estimation)}
+Now take
+\[
+E_a\defeq Q_{\mathrm{ref},a}^{\mathrm{glob}}-\bar Q_a^{\mathrm{ref}}
+=\sum_j\pi_j\bigl(Q_{j,a}^{\mathrm{ref}}-\hat Q_{j,a}^{\mathrm{ref}}\bigr).
+\]
+By the definition of $\varepsilon_j^{\mathrm{est}}$,
+\[
+\|E_a\|_2
+\le\sum_j\pi_j\|Q_{j,a}^{\mathrm{ref}}-\hat Q_{j,a}^{\mathrm{ref}}\|_2
+\le\sqrt m\,\bar\varepsilon^{\mathrm{est}},
+\]
+where the sum includes client $i$. Applying \eqref{eq:ridge_sensitivity} gives
+\[
+B_3\le\frac{\sqrt m}{\sqrt{\gamma_i+\lambda}}\,\bar\varepsilon^{\mathrm{est}}.
+\]
+
+Combining these three bounds in \eqref{eq:master_decomp} yields
+\[
+|\Delta_i(s,a)|
+\le
+\frac{\sqrt m}{\sqrt{\gamma_i+\lambda}}
+\bigl(\bar h_i+\bar\varepsilon^{\mathrm{est}}\bigr)
++
+\left(\frac{\lambda}{\gamma_i+\lambda}+\rho_i(s)\right)\|\hat W_i\|_F,
+\]
+which is \eqref{eq:fed_gap_bound}.
+\qed
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\end{document}

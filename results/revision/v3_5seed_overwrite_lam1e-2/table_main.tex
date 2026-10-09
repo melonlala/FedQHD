@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering
+\caption{Final training return (mean of the last 100 episodes). Mean $\pm$ std over 5 seeds; \textbf{bold}: best non-reference method; $^\dagger$: pooled-data reference; --: not applicable. $\S$: Homo row reports the peak 100-episode moving average of the training return (pooled DQN collapses later in training under the untuned zoo parameters, see Fig.~\ref{fig:learning_curve}). $\S$: Hetero LunarLander row reports the peak 100-episode moving average of the training return (pooled DQN-hetero collapses later in training under the untuned zoo parameters, as in the homogeneous setting). $\S$: Homo LunarLander row reports the peak 100-episode moving average of the training return (FedHQL-DQN collapses later in training on LunarLander).}
+\label{tab:main_results}
+\setlength{\tabcolsep}{3pt}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l rr rr rr rr}
+\toprule
+ & \multicolumn{2}{c}{CartPole} & \multicolumn{2}{c}{Acrobot} & \multicolumn{2}{c}{LunarLander} & \multicolumn{2}{c}{MountainCar} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & Homo & Hetero & Homo & Hetero & Homo & Hetero & Homo & Hetero \\
+\midrule
+Indep. QHD & $483.3{\scriptstyle\pm27.7}$ & $479.8{\scriptstyle\pm25.1}$ & $-115.1{\scriptstyle\pm20.0}$ & $-100.7{\scriptstyle\pm2.7}$ & $212.7{\scriptstyle\pm13.7}$ & $\mathbf{168.9{\scriptstyle\pm18.6}}$ & $-141.9{\scriptstyle\pm2.6}$ & $-151.9{\scriptstyle\pm6.5}$ \\
+Trunc. FedAvg-QHD & {--} & $301.6{\scriptstyle\pm25.9}$ & {--} & $-116.0{\scriptstyle\pm11.3}$ & {--} & $110.2{\scriptstyle\pm30.3}$ & {--} & $-145.0{\scriptstyle\pm7.1}$ \\
+FedAvg-DQN & $121.8{\scriptstyle\pm34.3}$ & {--} & $-86.4{\scriptstyle\pm2.6}$ & {--} & $199.2{\scriptstyle\pm13.4}$ & {--} & $\mathbf{-128.3{\scriptstyle\pm6.1}}$ & {--} \\
+FedProx-DQN & $348.9{\scriptstyle\pm52.8}$ & {--} & $-97.3{\scriptstyle\pm1.3}$ & {--} & $186.3{\scriptstyle\pm13.8}$ & {--} & $-194.0{\scriptstyle\pm2.2}$ & {--} \\
+Distill. FedDQN (KL) & $138.4{\scriptstyle\pm31.2}$ & $101.7{\scriptstyle\pm11.9}$ & $-86.3{\scriptstyle\pm1.3}$ & $-88.0{\scriptstyle\pm1.0}$ & $95.2{\scriptstyle\pm52.1}$ & $114.8{\scriptstyle\pm65.0}$ & $-133.6{\scriptstyle\pm3.8}$ & $-151.8{\scriptstyle\pm4.7}$ \\
+Distill. FedDQN (MSE, matched) & {--} & $153.4{\scriptstyle\pm35.0}$ & {--} & $-88.2{\scriptstyle\pm0.9}$ & {--} & $25.8{\scriptstyle\pm83.1}$ & {--} & $-150.5{\scriptstyle\pm3.1}$ \\
+FedHPD & $393.7{\scriptstyle\pm26.6}$ & $250.4{\scriptstyle\pm22.2}$ & $-221.0{\scriptstyle\pm83.4}$ & $-261.9{\scriptstyle\pm99.5}$ & $79.0{\scriptstyle\pm7.1}$ & $95.4{\scriptstyle\pm19.9}$ & $-200.0{\scriptstyle\pm0.0}$ & $-200.0{\scriptstyle\pm0.0}$ \\
+FedHQL (DQN clients) & $186.7{\scriptstyle\pm37.1}$ & $144.3{\scriptstyle\pm23.0}$ & $\mathbf{-85.7{\scriptstyle\pm0.8}}$ & $\mathbf{-87.5{\scriptstyle\pm1.3}}$ & $159.1{\scriptstyle\pm25.2}^{\S}$ & $111.0{\scriptstyle\pm23.9}$ & $-138.7{\scriptstyle\pm2.7}$ & $-153.7{\scriptstyle\pm11.0}$ \\
+FedHQL (QHD clients) & $498.4{\scriptstyle\pm2.2}$ & $476.8{\scriptstyle\pm14.9}$ & $-104.7{\scriptstyle\pm11.0}$ & $-98.5{\scriptstyle\pm3.2}$ & $210.1{\scriptstyle\pm4.3}$ & $157.9{\scriptstyle\pm26.6}$ & $-142.1{\scriptstyle\pm4.2}$ & $-143.7{\scriptstyle\pm3.3}$ \\
+FedQHD & $\mathbf{500.0{\scriptstyle\pm0.0}}$ & $\mathbf{499.8{\scriptstyle\pm0.5}}$ & $-91.9{\scriptstyle\pm5.8}$ & $-88.3{\scriptstyle\pm1.3}$ & $\mathbf{214.9{\scriptstyle\pm9.6}}$ & $146.0{\scriptstyle\pm16.3}$ & $-140.7{\scriptstyle\pm3.3}$ & $\mathbf{-134.2{\scriptstyle\pm17.7}}$ \\
+\midrule
+Pooled QHD$^\dagger$ & $500.0{\scriptstyle\pm0.0}$ & $488.5{\scriptstyle\pm25.7}$ & $-133.6{\scriptstyle\pm43.8}$ & $-92.1{\scriptstyle\pm1.4}$ & $203.9{\scriptstyle\pm5.5}$ & $76.4{\scriptstyle\pm27.4}$ & $-157.5{\scriptstyle\pm8.9}$ & $-121.1{\scriptstyle\pm2.9}$ \\
+Pooled DQN$^\dagger$ & $155.1{\scriptstyle\pm20.6}^{\S}$ & $114.3{\scriptstyle\pm23.7}$ & $-73.6{\scriptstyle\pm0.2}^{\S}$ & $-79.8{\scriptstyle\pm1.0}$ & $185.5{\scriptstyle\pm21.4}^{\S}$ & $34.0{\scriptstyle\pm51.2}^{\S}$ & $-122.7{\scriptstyle\pm4.3}^{\S}$ & $-153.7{\scriptstyle\pm8.4}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

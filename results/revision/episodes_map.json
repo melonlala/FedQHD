@@ -1,0 +1,6 @@
+{
+ "CartPole": 600,
+ "Acrobot": 1000,
+ "LunarLander": 1500,
+ "MountainCar": 600
+}

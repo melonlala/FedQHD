@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\caption{Episodes needed to first reach the solved threshold (100-episode moving average of the training return $\geq$ 475 / $-100$ / 200 / $-110$ for CartPole / Acrobot / LunarLander / MountainCar): median over the seeds that reach it, with the number of seeds that reach it out of 5; n.r.: not reached within the budget; --: not applicable.}
+\label{tab:threshold_results}
+\setlength{\tabcolsep}{3pt}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l rr rr rr rr}
+\toprule
+ & \multicolumn{2}{c}{CartPole} & \multicolumn{2}{c}{Acrobot} & \multicolumn{2}{c}{LunarLander} & \multicolumn{2}{c}{MountainCar} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & Homo & Hetero & Homo & Hetero & Homo & Hetero & Homo & Hetero \\
+\midrule
+Indep. QHD & 338 (5/5) & 472 (4/5) & 231 (2/5) & 263 (5/5) & 705 (5/5) & 1328 (2/5) & n.r. (0/5) & n.r. (0/5) \\
+Trunc. FedAvg-QHD & {--} & n.r. (0/5) & {--} & n.r. (0/5) & {--} & n.r. (0/5) & {--} & n.r. (0/5) \\
+FedAvg-DQN & n.r. (0/5) & {--} & 295 (5/5) & {--} & 344 (5/5) & {--} & n.r. (0/5) & {--} \\
+FedProx-DQN & n.r. (0/5) & {--} & 700 (5/5) & {--} & 225 (5/5) & {--} & n.r. (0/5) & {--} \\
+Distill. FedDQN (KL) & n.r. (0/5) & n.r. (0/5) & 213 (5/5) & 239 (5/5) & n.r. (0/5) & 652 (1/5) & n.r. (0/5) & n.r. (0/5) \\
+Distill. FedDQN (MSE, matched) & {--} & n.r. (0/5) & {--} & 231 (5/5) & {--} & n.r. (0/5) & {--} & n.r. (0/5) \\
+FedHPD & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) \\
+FedHQL (DQN clients) & n.r. (0/5) & n.r. (0/5) & 211 (5/5) & 261 (5/5) & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) \\
+FedHQL (QHD clients) & 306 (5/5) & 445 (4/5) & 203 (4/5) & 234 (5/5) & 649 (5/5) & 719 (1/5) & n.r. (0/5) & n.r. (0/5) \\
+FedQHD & 304 (5/5) & 390 (5/5) & 139 (5/5) & 147 (5/5) & 480 (5/5) & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) \\
+Pooled QHD$^\dagger$ & 225 (5/5) & 344 (5/5) & 158 (4/5) & 145 (5/5) & 357 (5/5) & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) \\
+Pooled DQN$^\dagger$ & n.r. (0/5) & n.r. (0/5) & 105 (5/5) & 106 (5/5) & 462 (1/5) & n.r. (0/5) & n.r. (0/5) & n.r. (0/5) \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

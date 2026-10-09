@@ -1,0 +1,32 @@
+{
+  "configuration": {
+    "episodes": 1500,
+    "num_agents": 5,
+    "qhd_agg_interval": 50,
+    "dqn_agg_interval": 25,
+    "qhd_lr": 0.5,
+    "dqn_lr": 0.001,
+    "hyperdimension": 10000,
+    "environment": "LunarLander"
+  },
+  "methods": {
+    "FedQHD (Heterogeneous)": {
+      "final_avg_reward": 184.89137427304783,
+      "final_avg_success": 0.66,
+      "training_time": 578.546718120575,
+      "convergence_episode": null
+    },
+    "FedQHD-GD (10 steps)": {
+      "final_avg_reward": 184.98247114562605,
+      "final_avg_success": 0.6339999999999999,
+      "training_time": 591.362025976181,
+      "convergence_episode": null
+    },
+    "Oracle QHD (Heterogeneous)": {
+      "final_avg_reward": 220.30522066697225,
+      "final_avg_success": 0.816,
+      "training_time": 1934.5198273658752,
+      "convergence_episode": null
+    }
+  }
+}

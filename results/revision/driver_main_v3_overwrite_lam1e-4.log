@@ -1,0 +1,12 @@
+10 pending jobs in suite "main"
+[1/10] ERR default/CartPole/fedqhd_hetero/seed44  (0.1 min)  see /home/yuchen/projects/FedQHD/.claude/worktrees/cartpole-lunarlander-warmstart-2b36cb/results/revision/logs/main_v3_overwrite_lam1e-4/default/CartPole_fedqhd_hetero_seed44.log
+[2/10] ERR default/CartPole/fedqhd_hetero/seed42  (0.1 min)  see /home/yuchen/projects/FedQHD/.claude/worktrees/cartpole-lunarlander-warmstart-2b36cb/results/revision/logs/main_v3_overwrite_lam1e-4/default/CartPole_fedqhd_hetero_seed42.log
+[3/10] ERR default/LunarLander/fedqhd_hetero/seed44  (0.2 min)  see /home/yuchen/projects/FedQHD/.claude/worktrees/cartpole-lunarlander-warmstart-2b36cb/results/revision/logs/main_v3_overwrite_lam1e-4/default/LunarLander_fedqhd_hetero_seed44.log
+[4/10] ERR default/LunarLander/fedqhd_hetero/seed46  (0.2 min)  see /home/yuchen/projects/FedQHD/.claude/worktrees/cartpole-lunarlander-warmstart-2b36cb/results/revision/logs/main_v3_overwrite_lam1e-4/default/LunarLander_fedqhd_hetero_seed46.log
+[5/10] ERR default/CartPole/fedqhd_hetero/seed45  (0.2 min)  see /home/yuchen/projects/FedQHD/.claude/worktrees/cartpole-lunarlander-warmstart-2b36cb/results/revision/logs/main_v3_overwrite_lam1e-4/default/CartPole_fedqhd_hetero_seed45.log
+[6/10] OK  default/LunarLander/fedqhd_hetero/seed42  (16.1 min)
+[7/10] OK  default/CartPole/fedqhd_hetero/seed43  (17.4 min)
+[8/10] OK  default/LunarLander/fedqhd_hetero/seed45  (18.2 min)
+[9/10] OK  default/LunarLander/fedqhd_hetero/seed43  (18.9 min)
+[10/10] OK  default/CartPole/fedqhd_hetero/seed46  (19.5 min)
+done, 5 failed

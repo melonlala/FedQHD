@@ -1,0 +1,36 @@
+{
+ "CartPole": {
+  "selected": "oracle_qhd_hetero_lr0.5_dec0.995",
+  "scores": {
+   "oracle_qhd_hetero_lr0.5_dec0.995": 499.74066666666664,
+   "oracle_qhd_hetero_lr0.5_dec0.99": 488.8693333333333,
+   "oracle_qhd_hetero_lr0.2_dec0.995": 380.81466666666665,
+   "oracle_qhd_hetero_lr0.5_dec0.95": 366.22133333333335,
+   "oracle_qhd_hetero_lr0.2_dec0.95": 328.9853333333333,
+   "oracle_qhd_hetero_lr0.1_dec0.99": 314.64333333333326,
+   "oracle_qhd_hetero_lr0.1_dec0.95": 310.8273333333333,
+   "oracle_qhd_hetero_lr0.2_dec0.99": 276.4986666666667,
+   "oracle_qhd_hetero_lr0.1_dec0.995": 269.58733333333333,
+   "oracle_qhd_hetero_lr0.05_dec0.99": 233.80733333333333,
+   "oracle_qhd_hetero_lr0.05_dec0.995": 183.0873333333333,
+   "oracle_qhd_hetero_lr0.05_dec0.95": 173.24666666666667
+  }
+ },
+ "LunarLander": {
+  "selected": "oracle_qhd_hetero_lr0.5_dec0.99",
+  "scores": {
+   "oracle_qhd_hetero_lr0.5_dec0.99": 135.34153291359758,
+   "oracle_qhd_hetero_lr0.5_dec0.95": 130.278102487246,
+   "oracle_qhd_hetero_lr0.5_dec0.995": 126.3615186964199,
+   "oracle_qhd_hetero_lr0.2_dec0.95": -5.392666176352619,
+   "oracle_qhd_hetero_lr0.2_dec0.99": -16.584571134602353,
+   "oracle_qhd_hetero_lr0.2_dec0.995": -41.29055124029295,
+   "oracle_qhd_hetero_lr0.1_dec0.995": -67.32458885009872,
+   "oracle_qhd_hetero_lr0.05_dec0.995": -70.08852593752287,
+   "oracle_qhd_hetero_lr0.1_dec0.99": -97.43586333765545,
+   "oracle_qhd_hetero_lr0.1_dec0.95": -100.78576109596712,
+   "oracle_qhd_hetero_lr0.05_dec0.99": -102.15400492609774,
+   "oracle_qhd_hetero_lr0.05_dec0.95": -119.76979745170648
+  }
+ }
+}

@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering
+\caption{Greedy-policy evaluation return at the end of training (10 episodes per client). Mean $\pm$ std over 5 seeds; \textbf{bold}: best non-reference method; $^\dagger$: pooled-data reference; --: not applicable. $^\ddagger$: legacy-protocol cell (LunarLander Hetero: protocol of the original submission: 600 episodes instead of 1500, legacy DQN hyperparameters instead of rl-baselines3-zoo, time-limit truncation treated as termination, DQN federation interval 10, GPU, 3 seeds). $\S$: Homo row reports the peak 100-episode moving average of the training return (pooled DQN collapses later in training under the untuned zoo parameters, see Fig.~\ref{fig:learning_curve}). $\S$: Homo LunarLander row reports the peak 100-episode moving average of the training return (FedHQL-DQN collapses later in training on LunarLander).}
+\label{tab:eval_results}
+\setlength{\tabcolsep}{3pt}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l rr rr rr rr}
+\toprule
+ & \multicolumn{2}{c}{CartPole} & \multicolumn{2}{c}{Acrobot} & \multicolumn{2}{c}{LunarLander} & \multicolumn{2}{c}{MountainCar} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & Homo & Hetero & Homo & Hetero & Homo & Hetero & Homo & Hetero \\
+\midrule
+Indep. QHD & $487.5{\scriptstyle\pm27.9}$ & $472.5{\scriptstyle\pm38.1}$ & $-120.2{\scriptstyle\pm32.8}$ & $-98.8{\scriptstyle\pm8.7}$ & $195.1{\scriptstyle\pm18.7}$ & $151.8{\scriptstyle\pm54.9}$ & $-153.5{\scriptstyle\pm6.9}$ & $-157.3{\scriptstyle\pm7.1}$ \\
+Trunc. FedAvg-QHD & {--} & $331.0{\scriptstyle\pm53.6}$ & {--} & $-146.3{\scriptstyle\pm39.9}$ & {--} & $39.5{\scriptstyle\pm30.1}$ & {--} & $-146.1{\scriptstyle\pm9.7}$ \\
+FedAvg-DQN & $342.6{\scriptstyle\pm193.3}$ & {--} & $-76.5{\scriptstyle\pm4.6}$ & {--} & $\mathbf{282.1{\scriptstyle\pm6.5}}$ & {--} & $\mathbf{-100.9{\scriptstyle\pm2.4}}$ & {--} \\
+FedProx-DQN & $200.7{\scriptstyle\pm189.2}$ & {--} & $-77.4{\scriptstyle\pm3.2}$ & {--} & $270.5{\scriptstyle\pm19.7}$ & {--} & $-200.0{\scriptstyle\pm0.0}$ & {--} \\
+Distill. FedDQN (KL) & $182.9{\scriptstyle\pm88.1}$ & $204.0{\scriptstyle\pm85.1}$ & $\mathbf{-74.4{\scriptstyle\pm2.4}}$ & $\mathbf{-78.2{\scriptstyle\pm2.0}}$ & $-40.8{\scriptstyle\pm225.8}$ & $67.6{\scriptstyle\pm186.5}$ & $-121.9{\scriptstyle\pm10.3}$ & $-151.2{\scriptstyle\pm16.2}$ \\
+Distill. FedDQN (MSE, matched) & {--} & $170.3{\scriptstyle\pm45.4}$ & {--} & $-109.0{\scriptstyle\pm64.4}$ & {--} & $29.7{\scriptstyle\pm66.4}$ & {--} & $-145.9{\scriptstyle\pm17.3}$ \\
+FedHPD & $462.7{\scriptstyle\pm41.3}$ & $250.2{\scriptstyle\pm75.7}$ & $-261.1{\scriptstyle\pm54.9}$ & $-282.6{\scriptstyle\pm116.1}$ & $61.1{\scriptstyle\pm28.4}$ & $53.6{\scriptstyle\pm37.6}$ & $-200.0{\scriptstyle\pm0.0}$ & $-200.0{\scriptstyle\pm0.0}$ \\
+FedHQL (DQN clients) & $158.9{\scriptstyle\pm115.7}$ & $170.8{\scriptstyle\pm63.3}$ & $-86.7{\scriptstyle\pm14.4}$ & $-158.3{\scriptstyle\pm49.8}$ & $159.1{\scriptstyle\pm25.2}^{\S}$ & $-54.2{\scriptstyle\pm89.4}$ & $-136.7{\scriptstyle\pm17.0}$ & $-167.8{\scriptstyle\pm16.6}$ \\
+FedHQL (QHD clients) & $497.7{\scriptstyle\pm4.4}$ & $489.1{\scriptstyle\pm14.7}$ & $-105.3{\scriptstyle\pm12.6}$ & $-117.0{\scriptstyle\pm51.3}$ & $212.2{\scriptstyle\pm9.7}$ & $144.3{\scriptstyle\pm21.8}$ & $-149.9{\scriptstyle\pm4.2}$ & $-150.3{\scriptstyle\pm7.1}$ \\
+FedQHD & $\mathbf{500.0{\scriptstyle\pm0.0}}$ & $\mathbf{500.0{\scriptstyle\pm0.0}}$ & $-89.6{\scriptstyle\pm5.9}$ & $-86.2{\scriptstyle\pm3.9}$ & $220.2{\scriptstyle\pm7.5}$ & $\mathbf{205.5{\scriptstyle\pm21.7}}$ & $-149.4{\scriptstyle\pm3.7}$ & $\mathbf{-131.9{\scriptstyle\pm14.9}}$ \\
+\midrule
+Pooled QHD$^\dagger$ & $494.3{\scriptstyle\pm12.7}$ & $499.2{\scriptstyle\pm1.8}$ & $-135.2{\scriptstyle\pm44.2}$ & $-89.3{\scriptstyle\pm2.8}$ & $198.6{\scriptstyle\pm14.1}$ & $185.5{\scriptstyle\pm12.5}$ & $-135.7{\scriptstyle\pm10.0}$ & $-118.5{\scriptstyle\pm0.9}$ \\
+Pooled DQN$^\dagger$ & $155.1{\scriptstyle\pm20.6}^{\S}$ & $163.3{\scriptstyle\pm99.9}$ & $-73.6{\scriptstyle\pm0.2}^{\S}$ & $-69.2{\scriptstyle\pm1.6}$ & $185.5{\scriptstyle\pm21.4}^{\S}$ & {n/a}$^{\ddagger}$ & $-122.7{\scriptstyle\pm4.3}^{\S}$ & $-149.1{\scriptstyle\pm12.3}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

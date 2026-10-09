@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{Ablation of the aggregation step: greedy return of the final policies. Mean $\pm$ std over 5 seeds; \textbf{bold}: best non-reference method; $^\dagger$: pooled-data reference; --: not applicable. $^\ddagger$: legacy-protocol cell (LunarLander Hetero: protocol of the original submission: 600 episodes instead of 1500, legacy DQN hyperparameters instead of rl-baselines3-zoo, time-limit truncation treated as termination, DQN federation interval 10, GPU, 3 seeds). $\S$: Homo row reports the peak 100-episode moving average of the training return (pooled DQN collapses later in training under the untuned zoo parameters, see Fig.~\ref{fig:learning_curve}). $\S$: Homo LunarLander row reports the peak 100-episode moving average of the training return (FedHQL-DQN collapses later in training on LunarLander).}
+\label{tab:ablation_agg}
+\setlength{\tabcolsep}{3pt}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l rr rr rr rr}
+\toprule
+ & \multicolumn{2}{c}{CartPole} & \multicolumn{2}{c}{Acrobot} & \multicolumn{2}{c}{LunarLander} & \multicolumn{2}{c}{MountainCar} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & Homo & Hetero & Homo & Hetero & Homo & Hetero & Homo & Hetero \\
+\midrule
+FedQHD & $\mathbf{500.0{\scriptstyle\pm0.0}}$ & $\mathbf{500.0{\scriptstyle\pm0.0}}$ & $-89.6{\scriptstyle\pm5.9}$ & $\mathbf{-86.2{\scriptstyle\pm3.9}}$ & $\mathbf{220.2{\scriptstyle\pm7.5}}$ & $\mathbf{205.5{\scriptstyle\pm21.7}}$ & $-149.4{\scriptstyle\pm3.7}$ & $\mathbf{-131.9{\scriptstyle\pm14.9}}$ \\
+FedQHD ($K{=}1$) & $\mathbf{500.0{\scriptstyle\pm0.0}}$ & {--} & $\mathbf{-86.7{\scriptstyle\pm5.0}}$ & {--} & $151.7{\scriptstyle\pm35.1}$ & {--} & $\mathbf{-147.2{\scriptstyle\pm22.4}}$ & {--} \\
+FedQHD-GD & {--} & $\mathbf{500.0{\scriptstyle\pm0.0}}$ & {--} & $-95.3{\scriptstyle\pm3.1}$ & {--} & $161.0{\scriptstyle\pm34.0}$ & {--} & $-148.4{\scriptstyle\pm3.7}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

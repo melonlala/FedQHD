@@ -1,0 +1,14 @@
+20 pending jobs in suite "budget"
+[1/20] OK  N1/LunarLander/fedqhd_hetero/seed45  (10.1 min)
+[2/20] OK  N1/LunarLander/fedqhd_hetero/seed44  (10.2 min)
+[3/20] OK  N1/LunarLander/fedqhd_hetero/seed42  (10.6 min)
+[4/20] OK  N1/LunarLander/fedqhd_hetero/seed46  (10.8 min)
+[5/20] OK  N1/LunarLander/fedqhd_hetero/seed43  (11.3 min)
+[6/20] OK  N2/LunarLander/fedqhd_hetero/seed44  (11.3 min)
+[7/20] OK  N2/LunarLander/fedqhd_hetero/seed42  (11.8 min)
+[8/20] OK  N2/LunarLander/fedqhd_hetero/seed45  (11.8 min)
+[9/20] OK  N2/LunarLander/fedqhd_hetero/seed43  (11.9 min)
+[10/20] OK  N2/LunarLander/fedqhd_hetero/seed46  (12.0 min)
+[11/20] ERR N10/LunarLander/fedqhd_hetero/seed44  (0.6 min)  see /home/yuchen/projects/FedQHD/.claude/worktrees/cartpole-lunarlander-warmstart-2b36cb/results/revision/logs/budget_v3b_lam1e-2/N10/LunarLander_fedqhd_hetero_seed44.log
+[12/20] ERR N10/LunarLander/fedqhd_hetero/seed46  (0.8 min)  see /home/yuchen/projects/FedQHD/.claude/worktrees/cartpole-lunarlander-warmstart-2b36cb/results/revision/logs/budget_v3b_lam1e-2/N10/LunarLander_fedqhd_hetero_seed46.log
+[13/20] ERR N10/LunarLander/fedqhd_hetero/seed45  (1.8 min)  see /home/yuchen/projects/FedQHD/.claude/worktrees/cartpole-lunarlander-warmstart-2b36cb/results/revision/logs/budget_v3b_lam1e-2/N10/LunarLander_fedqhd_hetero_seed45.log

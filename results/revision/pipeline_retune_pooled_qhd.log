@@ -1,0 +1,12 @@
+[2026-10-08 22:11:36] tuning pass (jobs 14)
+done, 0 failed
+[2026-10-08 23:20:24] tuning pass (jobs 4)
+done, 0 failed
+[2026-10-08 23:20:25] selection
+CartPole selected oracle_qhd_hetero_lr0.5_dec0.995 499.7
+LunarLander selected oracle_qhd_hetero_lr0.5_dec0.99 135.3
+[2026-10-08 23:20:25] evaluation pass (jobs 10)
+done, 0 failed
+[2026-10-08 23:59:22] evaluation pass (jobs 4)
+done, 0 failed
+[2026-10-08 23:59:23] pipeline done

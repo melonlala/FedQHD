@@ -1,0 +1,81 @@
+% claude_made 2026-10-08: appendix section on the warm-start compile.
+% Insert into paper/v3_final/main.tex as an appendix section after the aggregation ablation
+% Numbers from results/revision/main_v3_lam1e-2 (seeds 42-46) and 848afe tune_compile (seeds 0-2).
+
+\section{Warm-Start Compile}
+\label{app:warmstart}
+
+On CartPole and LunarLander with heterogeneous encoders, the main experiments use a warm-start variant of the compile step in Algorithm~\ref{alg:fedqhd_heterogeneous}. This section states the variant, shows that Theorem~\ref{thm:fed_gap_main} carries over to it with one change, and reports its effect.
+
+\paragraph{Definition.} The standard compile solves $\min_W\|X_iW-Q^{\mathrm{glob}}_{\mathrm{ref}}\|_F^2+\lambda\|W\|_F^2$ and overwrites the local readout. The warm-start compile replaces the ridge penalty $\lambda\|W\|_F^2$ with $\lambda\|W-W_i^{\mathrm{loc}}\|_F^2$, where $W_i^{\mathrm{loc}}$ is client $i$'s readout at the end of its local phase:
+\begin{equation}
+W_i^{+}
+=\arg\min_W\|X_iW-Q^{\mathrm{glob}}_{\mathrm{ref}}\|_F^2+\lambda\|W-W_i^{\mathrm{loc}}\|_F^2
+=W_i^{\mathrm{loc}}+\mathcal R_i\bigl(Q^{\mathrm{glob}}_{\mathrm{ref}}-Q_i^{\mathrm{ref}}\bigr),
+\label{eq:warmstart}
+\end{equation}
+with $\mathcal R_i(Y)=(X_i^{\mathrm H}X_i+\lambda I)^{-1}X_i^{\mathrm H}Y$ as in Appendix~\ref{app:proof_termB} and $Q_i^{\mathrm{ref}}=X_iW_i^{\mathrm{loc}}$ the predictions client $i$ already uploads. The client therefore fits only the disagreement between the teacher and its own anchor predictions and adds the result to its readout. The update is still a single closed-form solve. It uses the same factorization of $X_i^{\mathrm H}X_i+\lambda I$ (or $G_i+\lambda I$) as the standard compile and needs no extra communication, because $Q_i^{\mathrm{ref}}$ is computed in Step~1 of every round anyway. The standard compile is the special case $W_i^{\mathrm{loc}}=0$.
+
+\paragraph{What the warm start changes.} Using $I-\mathcal R_iX_i=\lambda(X_i^{\mathrm H}X_i+\lambda I)^{-1}$,
+\[
+W_i^{+}=\mathcal R_i(Q^{\mathrm{glob}}_{\mathrm{ref}})+\lambda(X_i^{\mathrm H}X_i+\lambda I)^{-1}W_i^{\mathrm{loc}}.
+\]
+The first term is the standard compile. The second term keeps part of the local readout: in the right singular direction of $X_i$ with squared singular value $\sigma^2$ it keeps the fraction $\lambda/(\sigma^2+\lambda)$, and on $\ker(X_i)$ it keeps all of it. Directions the anchors determine well ($\sigma^2\gg\lambda$) follow the teacher, as in the standard compile. Directions the anchors do not see keep what the client learned from its own transitions instead of being reset to zero. By Theorem~\ref{thm:invisibility}, the component of $W_i^{\mathrm{loc}}$ in $\ker(X_i)$ does not change any anchor prediction, so the warm start leaves the fit to the teacher on the anchors unaffected in the limit $\lambda\to0$. In that limit,
+\[
+W_i^{+}\;\to\;X_i^{\dagger}Q^{\mathrm{glob}}_{\mathrm{ref}}+(I-P_{\mathrm{row}})W_i^{\mathrm{loc}}
+=\arg\min_W\bigl\{\|W-W_i^{\mathrm{loc}}\|_F:\ W\in\arg\min_{W'}\|X_iW'-Q^{\mathrm{glob}}_{\mathrm{ref}}\|_F\bigr\},
+\]
+the least-squares fit of the teacher that moves the local readout the least. When $X_i$ has full column rank, $P_{\mathrm{row}}=I$ and the two compiles coincide, so Corollary~\ref{col:phase_transition} applies to the warm start unchanged.
+
+\begin{proposition}[Federation gap of the warm-start compile]
+\label{prop:warmstart}
+Under the assumptions of Theorem~\ref{thm:fed_gap_main}, let $W_i^{+}$ be given by \eqref{eq:warmstart} and $\Delta_i^{+}(s,a)=\hat Q_i(s,a)-Q_i(s,a;W_i^{+})$. Then
+\[
+|\Delta_i^{+}(s,a)|
+\le
+\frac{\sqrt m}{\sqrt{\gamma_i+\lambda}}
+\bigl(\bar h_i+\bar\varepsilon^{\mathrm{est}}\bigr)
++
+\left(\frac{\lambda}{\gamma_i+\lambda}+\rho_i(s)\right)\|\hat W_i-W_i^{\mathrm{loc}}\|_F .
+\]
+\end{proposition}
+
+\begin{proof}
+Write $\hat Q_i^{\mathrm{ref}}=X_i\hat W_i$. Since $\mathcal R_i$ is linear and $I-\mathcal R_iX_i=\lambda(X_i^{\mathrm H}X_i+\lambda I)^{-1}$,
+\[
+W_i^{+}-\hat W_i
+=\bigl[\mathcal R_i(Q^{\mathrm{glob}}_{\mathrm{ref}})-\mathcal R_i(\hat Q_i^{\mathrm{ref}})\bigr]
+-\lambda(X_i^{\mathrm H}X_i+\lambda I)^{-1}\bigl(\hat W_i-W_i^{\mathrm{loc}}\bigr).
+\]
+The bracket is the difference bounded by $B_2+B_3$ in Appendix~\ref{app:proof_termB}, which does not involve $W_i^{\mathrm{loc}}$. The second term has the form bounded in Step~1 of that proof, with $\hat W_i$ replaced by $\hat W_i-W_i^{\mathrm{loc}}$. Repeating Steps~1--4 gives the claim.
+\end{proof}
+
+Terms (I), (II) and (IV) of Theorem~\ref{thm:fed_gap_main} are unchanged. Ridge shrinkage (III) and anchor coverage (V) now scale with the distance from the local readout to the client oracle, $\|\hat W_i-W_i^{\mathrm{loc}}\|_F$, instead of the norm of the oracle, $\|\hat W_i\|_F$. The warm-start bound is therefore tighter whenever local training has moved the readout closer to the oracle than the zero initialization, which is the expected situation after the first rounds. This matters in our runs: the anchor matrices are numerically rank-deficient (Appendix~\ref{app:exp}), so $\rho_i(s)$ is positive on part of the visited states, and the standard compile pays $\rho_i(s)\|\hat W_i\|_F$ there at every round.
+
+\paragraph{Choice of $\lambda$.} The bound favours a small $\lambda$ for Term~(III), and the warm start removes the main cost of a small $\lambda$ in the rank-deficient regime, namely the loss of the local readout outside the anchor span. We therefore use $\lambda=10^{-2}$ on CartPole and LunarLander in the main tables. On the tuning seeds, $\lambda=1$ gave a slightly higher LunarLander return (186.3 vs.\ 170.1). On the evaluation seeds the two values give 193.3 vs.\ 192.6 in training return and 195.0 vs.\ 205.5 in greedy return, both within one standard deviation (Table~\ref{tab:warmstart_lambda}). At $\lambda=10^{-2}$, 27--40 directions per client have $\sigma^2>\lambda$ on CartPole and 81--135 on LunarLander (means over seeds 42--46), compared with 12--16 and 29--45 at $\lambda=1$, so the compile follows the teacher in two to three times as many directions.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Compile mode and ridge parameter for FedQHD (heterogeneous). Tuning seeds 0--2, 600 episodes: final training return. Evaluation seeds 42--46 at the main budget: greedy return (mean $\pm$ std).}
+\label{tab:warmstart_lambda}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{CartPole} & \multicolumn{2}{c}{LunarLander}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$\lambda$ & overwrite & warm-start & overwrite & warm-start\\
+\midrule
+\multicolumn{5}{l}{\emph{Tuning seeds 0--2}}\\
+$10^{-4}$ & 500.0 & 500.0 & 133.1 & 159.8\\
+$10^{-2}$ & 500.0 & 500.0 & 106.8 & 170.1\\
+$1$       & 273.5 & 500.0 & $-24.5$ & 186.3\\
+$10$      & 140.5 & 486.3 & $-58.5$ & 152.4\\
+\midrule
+\multicolumn{5}{l}{\emph{Evaluation seeds 42--46}}\\
+$10^{-2}$ & -- & $500.0\pm0.0$ & -- & $195.0\pm27.9$\\
+$1$       & -- & $500.0\pm0.0$ & -- & $205.5\pm21.7$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The warm start is above the standard compile at every $\lambda$ on LunarLander, and on CartPole it stays at the maximum return for $\lambda\le1$ while the standard compile drops. The standard compile degrades with $\lambda$ because it shrinks the whole readout toward zero, while the warm start shrinks only the correction. On Acrobot and MountainCar the standard compile was selected (Table~\ref{tab:hparams}); there the best warm-start setting is about 4--5 below the best standard compile on the tuning seeds ($-95.1$ vs.\ $-90.5$ on Acrobot, $-135.5$ vs.\ $-131.3$ on MountainCar).

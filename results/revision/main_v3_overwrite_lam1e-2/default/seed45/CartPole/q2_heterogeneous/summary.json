@@ -1,0 +1,26 @@
+{
+  "configuration": {
+    "episodes": 600,
+    "num_agents": 5,
+    "qhd_agg_interval": 50,
+    "dqn_agg_interval": 25,
+    "qhd_lr": 0.5,
+    "dqn_lr": 0.001,
+    "hyperdimension": 10000,
+    "environment": "CartPole"
+  },
+  "methods": {
+    "FedQHD (Heterogeneous)": {
+      "final_avg_reward": 500.0,
+      "final_avg_success": 1.0,
+      "training_time": 1033.0807037353516,
+      "convergence_episode": null
+    },
+    "Oracle QHD (Heterogeneous)": {
+      "final_avg_reward": 500.0,
+      "final_avg_success": 1.0,
+      "training_time": 633.9526510238647,
+      "convergence_episode": null
+    }
+  }
+}

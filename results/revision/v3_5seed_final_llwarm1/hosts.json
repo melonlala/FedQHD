@@ -1,0 +1,360 @@
+{
+ "note": "claude_made 2026-10-08. Host of each main_v3 run (seeds 42-46) behind the v3_5seed_q1h tables, derived by matching md5 sums of the result JSONs in 848afe results/revision/main_v3 against the copies on aicr (~/projects/FedQHD/results/revision/{main_v3,code_frozen_v4/main_v3,gpu_race}). Only cells with at least one aicr seed are listed; every other cell ran fully on the local server. aicr runs: cpu partition, dqn_device cpu. Q1 FedHPD/FedHQL cells still running are listed with their planned host. The 12 new Q1 cells (fedhpd, fedhql_dqn, fedhql_qhd x 4 envs) are always listed, local or aicr; their host is fixed by the job split (aicr: Acrobot and LunarLander for all three, MountainCar fedhql_dqn).",
+ "cells": [
+  {
+   "method": "distillation_dqn",
+   "variant": "default",
+   "env": "CartPole",
+   "question": "q1",
+   "seeds_aicr": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "seeds_local": []
+  },
+  {
+   "method": "distillation_dqn",
+   "variant": "default",
+   "env": "LunarLander",
+   "question": "q1",
+   "seeds_aicr": [
+    42,
+    45,
+    46
+   ],
+   "seeds_local": [
+    43,
+    44
+   ]
+  },
+  {
+   "method": "distillation_dqn_hetero",
+   "variant": "default",
+   "env": "CartPole",
+   "question": "q2",
+   "seeds_aicr": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "seeds_local": []
+  },
+  {
+   "method": "distillation_dqn_hetero",
+   "variant": "default",
+   "env": "LunarLander",
+   "question": "q2",
+   "seeds_aicr": [
+    43,
+    45,
+    46
+   ],
+   "seeds_local": [
+    42,
+    44
+   ]
+  },
+  {
+   "method": "distillation_dqn_hetero",
+   "variant": "distill_matched",
+   "env": "CartPole",
+   "question": "q2",
+   "seeds_aicr": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "seeds_local": []
+  },
+  {
+   "method": "distillation_dqn_hetero",
+   "variant": "distill_matched",
+   "env": "LunarLander",
+   "question": "q2",
+   "seeds_aicr": [
+    44,
+    45,
+    46
+   ],
+   "seeds_local": [
+    42,
+    43
+   ]
+  },
+  {
+   "method": "fedavg_dqn",
+   "variant": "default",
+   "env": "CartPole",
+   "question": "q1",
+   "seeds_aicr": [
+    43,
+    44,
+    45,
+    46
+   ],
+   "seeds_local": [
+    42
+   ]
+  },
+  {
+   "method": "fedavg_dqn",
+   "variant": "default",
+   "env": "LunarLander",
+   "question": "q1",
+   "seeds_aicr": [
+    44
+   ],
+   "seeds_local": [
+    42,
+    43,
+    45,
+    46
+   ]
+  },
+  {
+   "method": "fedhpd",
+   "variant": "default",
+   "env": "Acrobot",
+   "question": "q1",
+   "seeds_aicr": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "seeds_local": [],
+   "source": "slurm/q1new_cmds.txt (aicr array 1237621)"
+  },
+  {
+   "method": "fedhpd",
+   "variant": "default",
+   "env": "CartPole",
+   "question": "q1",
+   "seeds_aicr": [],
+   "seeds_local": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "source": "run_q1new_local.sh (local driver)"
+  },
+  {
+   "method": "fedhpd",
+   "variant": "default",
+   "env": "LunarLander",
+   "question": "q1",
+   "seeds_aicr": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "seeds_local": [],
+   "source": "slurm/q1new_cmds.txt (aicr array 1237621)"
+  },
+  {
+   "method": "fedhpd",
+   "variant": "default",
+   "env": "MountainCar",
+   "question": "q1",
+   "seeds_aicr": [],
+   "seeds_local": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "source": "run_q1new_local.sh (local driver)"
+  },
+  {
+   "method": "fedhql_dqn",
+   "variant": "default",
+   "env": "Acrobot",
+   "question": "q1",
+   "seeds_aicr": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "seeds_local": [],
+   "source": "slurm/q1new_cmds.txt (aicr array 1237621)"
+  },
+  {
+   "method": "fedhql_dqn",
+   "variant": "default",
+   "env": "CartPole",
+   "question": "q1",
+   "seeds_aicr": [],
+   "seeds_local": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "source": "run_q1new_local.sh (local driver)"
+  },
+  {
+   "method": "fedhql_dqn",
+   "variant": "default",
+   "env": "LunarLander",
+   "question": "q1",
+   "seeds_aicr": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "seeds_local": [],
+   "source": "slurm/q1new_cmds.txt (aicr array 1237621)"
+  },
+  {
+   "method": "fedhql_dqn",
+   "variant": "default",
+   "env": "MountainCar",
+   "question": "q1",
+   "seeds_aicr": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "seeds_local": [],
+   "source": "slurm/q1new_cmds.txt (aicr array 1237621)"
+  },
+  {
+   "method": "fedhql_dqn_hetero",
+   "variant": "default",
+   "env": "CartPole",
+   "question": "q2",
+   "seeds_aicr": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "seeds_local": []
+  },
+  {
+   "method": "fedhql_dqn_hetero",
+   "variant": "default",
+   "env": "LunarLander",
+   "question": "q2",
+   "seeds_aicr": [
+    44,
+    45,
+    46
+   ],
+   "seeds_local": [
+    42,
+    43
+   ]
+  },
+  {
+   "method": "fedhql_qhd",
+   "variant": "default",
+   "env": "Acrobot",
+   "question": "q1",
+   "seeds_aicr": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "seeds_local": [],
+   "source": "slurm/q1new_cmds.txt (aicr array 1237621)"
+  },
+  {
+   "method": "fedhql_qhd",
+   "variant": "default",
+   "env": "CartPole",
+   "question": "q1",
+   "seeds_aicr": [],
+   "seeds_local": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "source": "run_q1new_local.sh (local driver)"
+  },
+  {
+   "method": "fedhql_qhd",
+   "variant": "default",
+   "env": "LunarLander",
+   "question": "q1",
+   "seeds_aicr": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "seeds_local": [],
+   "source": "slurm/q1new_cmds.txt (aicr array 1237621)"
+  },
+  {
+   "method": "fedhql_qhd",
+   "variant": "default",
+   "env": "MountainCar",
+   "question": "q1",
+   "seeds_aicr": [],
+   "seeds_local": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "source": "run_q1new_local.sh (local driver)"
+  },
+  {
+   "method": "fedprox_dqn",
+   "variant": "default",
+   "env": "CartPole",
+   "question": "q1",
+   "seeds_aicr": [
+    42,
+    43,
+    44,
+    45,
+    46
+   ],
+   "seeds_local": []
+  },
+  {
+   "method": "fedprox_dqn",
+   "variant": "default",
+   "env": "LunarLander",
+   "question": "q1",
+   "seeds_aicr": [
+    42,
+    43,
+    45,
+    46
+   ],
+   "seeds_local": [
+    44
+   ]
+  }
+ ]
+}

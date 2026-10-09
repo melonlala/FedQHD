@@ -1,0 +1,13 @@
+[2026-10-08 19:04:32] pass 1: Pooled QHD + anchor ablation
+[2026-10-08 19:45:27] pass 1: budget_v3b
+done, 0 failed
+done, 0 failed
+done, 0 failed
+done, 0 failed
+[2026-10-08 20:46:15] pass 2: Pooled QHD + anchor ablation
+[2026-10-08 20:46:16] pass 2: budget_v3b
+done, 0 failed
+done, 0 failed
+done, 0 failed
+done, 0 failed
+[2026-10-08 20:46:18] pipeline done

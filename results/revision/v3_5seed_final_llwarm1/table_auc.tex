@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering
+\caption{Normalized area under the learning curve (mean training return over the budget). Mean $\pm$ std over 5 seeds; \textbf{bold}: best non-reference method; $^\dagger$: pooled-data reference; --: not applicable. $^\ddagger$: legacy-protocol cell (LunarLander Hetero: protocol of the original submission: 600 episodes instead of 1500, legacy DQN hyperparameters instead of rl-baselines3-zoo, time-limit truncation treated as termination, DQN federation interval 10, GPU, 3 seeds).}
+\label{tab:auc_results}
+\setlength{\tabcolsep}{3pt}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l rr rr rr rr}
+\toprule
+ & \multicolumn{2}{c}{CartPole} & \multicolumn{2}{c}{Acrobot} & \multicolumn{2}{c}{LunarLander} & \multicolumn{2}{c}{MountainCar} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & Homo & Hetero & Homo & Hetero & Homo & Hetero & Homo & Hetero \\
+\midrule
+Indep. QHD & $370.4{\scriptstyle\pm9.5}$ & $306.9{\scriptstyle\pm15.2}$ & $-111.8{\scriptstyle\pm9.4}$ & $-107.6{\scriptstyle\pm0.8}$ & $148.5{\scriptstyle\pm10.8}$ & $120.6{\scriptstyle\pm9.4}$ & $-152.5{\scriptstyle\pm1.1}$ & $-158.8{\scriptstyle\pm3.8}$ \\
+Trunc. FedAvg-QHD & {--} & $194.8{\scriptstyle\pm13.1}$ & {--} & $-132.1{\scriptstyle\pm9.7}$ & {--} & $27.9{\scriptstyle\pm28.2}$ & {--} & $-157.6{\scriptstyle\pm6.0}$ \\
+FedAvg-DQN & $64.0{\scriptstyle\pm6.4}$ & {--} & $-103.6{\scriptstyle\pm3.0}$ & {--} & $174.0{\scriptstyle\pm1.6}$ & {--} & $-170.2{\scriptstyle\pm5.5}$ & {--} \\
+FedProx-DQN & $200.0{\scriptstyle\pm12.1}$ & {--} & $-127.8{\scriptstyle\pm5.3}$ & {--} & $\mathbf{193.8{\scriptstyle\pm2.9}}$ & {--} & $-195.9{\scriptstyle\pm0.8}$ & {--} \\
+Distill. FedDQN (KL) & $119.1{\scriptstyle\pm3.0}$ & $85.5{\scriptstyle\pm13.2}$ & $-100.0{\scriptstyle\pm0.9}$ & $-102.1{\scriptstyle\pm1.1}$ & $78.3{\scriptstyle\pm39.3}$ & $101.2{\scriptstyle\pm32.0}$ & $-173.7{\scriptstyle\pm1.7}$ & $-180.3{\scriptstyle\pm1.5}$ \\
+Distill. FedDQN (MSE, matched) & {--} & $113.6{\scriptstyle\pm13.6}$ & {--} & $-102.0{\scriptstyle\pm0.8}$ & {--} & $58.3{\scriptstyle\pm55.7}$ & {--} & $-179.3{\scriptstyle\pm1.1}$ \\
+FedHPD & $207.9{\scriptstyle\pm6.9}$ & $166.9{\scriptstyle\pm17.3}$ & $-258.4{\scriptstyle\pm77.0}$ & $-278.2{\scriptstyle\pm68.2}$ & $-3.7{\scriptstyle\pm9.2}$ & $7.2{\scriptstyle\pm5.2}$ & $-200.0{\scriptstyle\pm0.0}$ & $-200.0{\scriptstyle\pm0.0}$ \\
+FedHQL (DQN clients) & $116.5{\scriptstyle\pm14.9}$ & $110.0{\scriptstyle\pm8.9}$ & $-100.5{\scriptstyle\pm0.6}$ & $-102.0{\scriptstyle\pm1.0}$ & $54.7{\scriptstyle\pm60.3}$ & $112.7{\scriptstyle\pm22.3}$ & $-174.8{\scriptstyle\pm2.3}$ & $-181.0{\scriptstyle\pm4.5}$ \\
+FedHQL (QHD clients) & $376.3{\scriptstyle\pm5.5}$ & $311.0{\scriptstyle\pm10.1}$ & $-107.6{\scriptstyle\pm7.6}$ & $-106.7{\scriptstyle\pm1.3}$ & $145.6{\scriptstyle\pm10.6}$ & $121.5{\scriptstyle\pm20.0}$ & $-153.0{\scriptstyle\pm2.2}$ & $-154.7{\scriptstyle\pm1.1}$ \\
+FedQHD & $\mathbf{385.9{\scriptstyle\pm7.1}}$ & $\mathbf{334.6{\scriptstyle\pm7.5}}$ & $\mathbf{-97.4{\scriptstyle\pm3.1}}$ & $\mathbf{-97.7{\scriptstyle\pm1.1}}$ & $156.3{\scriptstyle\pm11.4}$ & $\mathbf{146.3{\scriptstyle\pm9.4}}$ & $\mathbf{-150.1{\scriptstyle\pm1.1}}$ & $\mathbf{-149.2{\scriptstyle\pm5.9}}$ \\
+\midrule
+Pooled QHD$^\dagger$ & $423.9{\scriptstyle\pm2.8}$ & $348.2{\scriptstyle\pm8.4}$ & $-133.9{\scriptstyle\pm33.8}$ & $-97.6{\scriptstyle\pm0.9}$ & $177.1{\scriptstyle\pm12.4}$ & $172.7{\scriptstyle\pm18.0}$ & $-184.9{\scriptstyle\pm6.5}$ & $-144.0{\scriptstyle\pm2.1}$ \\
+Pooled DQN$^\dagger$ & $105.7{\scriptstyle\pm11.3}$ & $133.6{\scriptstyle\pm9.2}$ & $-81.3{\scriptstyle\pm0.9}$ & $-86.5{\scriptstyle\pm0.4}$ & $-197.7{\scriptstyle\pm134.1}$ & {n/a}$^{\ddagger}$ & $-150.6{\scriptstyle\pm9.3}$ & $-156.8{\scriptstyle\pm4.3}$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
