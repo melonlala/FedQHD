@@ -33,7 +33,7 @@ ROWS = [
     ('Trunc. FedAvg-QHD', {'q2': ('default', 'Truncate FedAvg-QHD')}, False),
     ('FedAvg-DQN', {'q1': ('default', 'FedAvg-DQN')}, False),
     ('FedProx-DQN', {'q1': ('default', 'FedProx-DQN')}, False),
-    ('Distill. FedDQN (KL)', {'q1': ('default', 'Distillation FedDQN'),
+    ('Distill-DQN', {'q1': ('default', 'Distillation FedDQN'),
                               'q2': ('default', 'Distillation FedDQN (Hetero)')}, False),
     ('Distill. FedDQN (MSE, matched)', {'q2': ('distill_matched', 'Distillation FedDQN (Hetero)')}, False),
     ('FedHPD', {'q1': ('default', 'FedHPD (Homogeneous)'),
@@ -64,9 +64,9 @@ ALL_ROWS = ROWS + ABLATION_ROWS[1:]
 # the method; pooled references are neutral gray (dashed / dotted).
 SLOT = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#4a3aa7', '#e34948']
 FIG = {
-    'q1': [('FedQHD', SLOT[0]), ('Indep. QHD', SLOT[1]), ('Distill. FedDQN (KL)', SLOT[2]),
+    'q1': [('FedQHD', SLOT[0]), ('Indep. QHD', SLOT[1]), ('Distill-DQN', SLOT[2]),
            ('FedAvg-DQN', SLOT[3]), ('FedProx-DQN', SLOT[4])],
-    'q2': [('FedQHD', SLOT[0]), ('Indep. QHD', SLOT[1]), ('Distill. FedDQN (KL)', SLOT[2]),
+    'q2': [('FedQHD', SLOT[0]), ('Indep. QHD', SLOT[1]), ('Distill-DQN', SLOT[2]),
            ('FedHQL (QHD clients)', SLOT[6]), ('FedHQL (DQN clients)', SLOT[7]),
            ('FedHPD', SLOT[3])],
 }
